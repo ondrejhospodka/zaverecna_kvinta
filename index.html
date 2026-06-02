@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheatsheet — závěrečná písemná práce (kvinta)</title>
+
+<!-- KaTeX CSS + JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+
+<style>
+  /* Světlý režim (výchozí) */
+  :root, :root[data-theme="light"] {
+    --bg: #fafafa;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --accent: #1f4e79;
+    --accent-2: #2e75b6;
+    --warn: #c00000;
+    --ok: #70ad47;
+    --card: #ffffff;
+    --card-hover: #f5f8fc;
+    --border: #e0e0e0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-open: 0 2px 10px rgba(0,0,0,0.08);
+    --box-bg: #f3f6fa;
+    --example-bg: rgba(46,117,182,0.05);
+    --example-alt-bg: rgba(143, 216, 106, 0.10);
+  }
+  /* Automatický tmavý režim (pokud uživatel explicitně nevybral motiv) */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #121212;
+      --fg: #ececec;
+      --muted: #a0a0a0;
+      --accent: #6cb4ff;
+      --accent-2: #4ea6ff;
+      --warn: #ff6b6b;
+      --ok: #8fd86a;
+      --card: #1e1e1e;
+      --card-hover: #262626;
+      --border: #333;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-open: 0 2px 10px rgba(0,0,0,0.5);
+      --box-bg: #1a2330;
+      --example-bg: rgba(108, 180, 255, 0.08);
+      --example-alt-bg: rgba(143, 216, 106, 0.10);
+    }
+  }
+  /* Explicitně zvolený tmavý režim */
+  :root[data-theme="dark"] {
+    --bg: #121212;
+    --fg: #ececec;
+    --muted: #a0a0a0;
+    --accent: #6cb4ff;
+    --accent-2: #4ea6ff;
+    --warn: #ff6b6b;
+    --ok: #8fd86a;
+    --card: #1e1e1e;
+    --card-hover: #262626;
+    --border: #333;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-open: 0 2px 10px rgba(0,0,0,0.5);
+    --box-bg: #1a2330;
+    --example-bg: rgba(108, 180, 255, 0.08);
+    --example-alt-bg: rgba(143, 216, 106, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    margin: 0 auto;
+    max-width: 780px;
+    padding: 0 0.9rem 4rem;
+    line-height: 1.5;
+    font-size: 16px;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 0.9rem 0 0.6rem;
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+    margin: 0 -0.9rem 0.9rem;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+  header h1 {
+    font-size: 1.15rem;
+    margin: 0 0 0.3rem;
+    color: var(--accent);
+  }
+  header .sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .controls {
+    display: flex;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+  }
+  .controls button {
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .controls button:hover { background: var(--card-hover); }
+  .controls button:active { background: var(--accent); color: white; }
+
+  details.topic {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.7rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.topic[open] { box-shadow: var(--shadow-open); }
+  details.topic > summary {
+    padding: 0.85rem 2.2rem 0.85rem 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+    position: relative;
+    user-select: none;
+    background: var(--card);
+  }
+  details.topic > summary:hover { background: var(--card-hover); }
+  details.topic > summary::-webkit-details-marker { display: none; }
+  details.topic > summary::after {
+    content: "▸";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.18s ease;
+    color: var(--accent-2);
+    font-size: 0.9rem;
+  }
+  details.topic[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
+
+  details.topic > summary .num {
+    display: inline-block;
+    min-width: 1.8em;
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  .content {
+    padding: 0.2rem 1rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 0.95rem;
+    margin: 0.9rem 0 0.4rem;
+    color: var(--accent-2);
+    font-weight: 600;
+  }
+  p, ul { margin: 0.35rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.15rem 0; }
+
+  .eq {
+    margin: 0.5rem 0;
+    padding: 0.45rem 0.6rem;
+    background: rgba(127,127,127,0.06);
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+  .eq .katex { font-size: 1.05em; }
+  .eq.center { text-align: center; }
+
+  .warn {
+    margin: 0.6rem 0;
+    padding: 0.5rem 0.7rem 0.5rem 2.2rem;
+    position: relative;
+    background: rgba(192,0,0,0.08);
+    border-left: 3px solid var(--warn);
+    border-radius: 4px;
+    font-size: 0.92rem;
+  }
+  .warn::before {
+    content: "⚠";
+    position: absolute;
+    left: 0.5rem;
+    top: 0.45rem;
+    color: var(--warn);
+    font-weight: bold;
+  }
+  .warn strong { color: var(--warn); }
+
+  .example {
+    border-left: 3px solid var(--accent-2);
+    padding: 0.4rem 0.7rem;
+    margin: 0.4rem 0;
+    background: var(--example-bg);
+    border-radius: 4px;
+    font-size: 0.94rem;
+  }
+  .example .label { font-weight: 600; color: var(--accent-2); }
+
+  /* Odlišený blok pro připomenutí dřívějšího učiva */
+  .demo {
+    border-left: 3px solid var(--ok);
+    padding: 0.4rem 0.7rem;
+    margin: 0.4rem 0 0.6rem;
+    background: var(--example-alt-bg);
+    border-radius: 4px;
+    font-size: 0.94rem;
+  }
+  .demo .label { font-weight: 600; color: var(--ok); }
+  .demo-title {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ok);
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.45rem;
+    text-align: center;
+  }
+  th { background: rgba(127,127,127,0.08); font-weight: 600; }
+
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: rgba(127,127,127,0.1);
+    padding: 0.05rem 0.25rem;
+    border-radius: 3px;
+  }
+
+  /* Přepínač motivu */
+  .theme-toggle {
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .theme-toggle:hover { background: var(--card-hover); }
+
+  footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: 0.8rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* =========================================================
+     FLASHCARDS — inline karty + náhodné vylosování
+     ========================================================= */
+  :root, :root[data-theme="light"] {
+    --fc-K: #2e75b6;   /* Konkrétní */
+    --fc-D: #548235;   /* Definiční */
+    --fc-P: #bf8f00;   /* Postup */
+    --fc-W: #c00000;   /* Pozor */
+    --fc-back-bg: #f5faff;
+    --fc-back-fg: #1a1a1a;
+  }
+  :root[data-theme="dark"] {
+    --fc-K: #6cb4ff;
+    --fc-D: #8fd86a;
+    --fc-P: #ffc857;
+    --fc-W: #ff6b6b;
+    --fc-back-bg: #21303f;
+    --fc-back-fg: #ececec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --fc-K: #6cb4ff; --fc-D: #8fd86a; --fc-P: #ffc857; --fc-W: #ff6b6b;
+      --fc-back-bg: #21303f; --fc-back-fg: #ececec;
+    }
+  }
+
+  .flash-section {
+    margin-top: 1.1rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border);
+  }
+  .flash-section > h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .flash-section > h3::before { content: "🗂"; font-size: 1rem; }
+  .flash-section .flash-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+  }
+  .flash-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.55rem;
+  }
+  .flash-card {
+    perspective: 900px;
+    height: 150px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .flash-card .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease;
+  }
+  .flash-card.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 10px;
+    padding: 0.6rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    font-size: 0.88rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .fc-front {
+    background: var(--card);
+    color: var(--fg);
+    border-left: 4px solid var(--border);
+  }
+  .fc-back {
+    background: var(--fc-back-bg);
+    color: var(--fc-back-fg);
+    transform: rotateY(180deg);
+  }
+  .fc-type {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .fc-q { flex: 1; font-weight: 500; line-height: 1.35; }
+  .fc-a { flex: 1; line-height: 1.35; }
+  .fc-hint {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    text-align: right;
+    font-style: italic;
+  }
+  .flash-card[data-type="K"] .fc-front { border-left-color: var(--fc-K); }
+  .flash-card[data-type="D"] .fc-front { border-left-color: var(--fc-D); }
+  .flash-card[data-type="P"] .fc-front { border-left-color: var(--fc-P); }
+  .flash-card[data-type="W"] .fc-front { border-left-color: var(--fc-W); }
+  .flash-card[data-type="K"] .fc-type { color: var(--fc-K); }
+  .flash-card[data-type="D"] .fc-type { color: var(--fc-D); }
+  .flash-card[data-type="P"] .fc-type { color: var(--fc-P); }
+  .flash-card[data-type="W"] .fc-type { color: var(--fc-W); }
+
+  .fc-random-btn {
+    background: var(--accent);
+    color: #fff !important;
+    border: 1px solid var(--accent) !important;
+    font-weight: 600;
+  }
+  .fc-random-btn:hover { background: var(--accent-2); border-color: var(--accent-2) !important; }
+
+  /* Modal pro náhodnou otázku */
+  .fc-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 100;
+  }
+  .fc-modal.open { display: flex; }
+  .fc-modal-card {
+    background: var(--card);
+    color: var(--fg);
+    border-radius: 12px;
+    max-width: 520px;
+    width: 100%;
+    padding: 1rem 1.1rem 0.9rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+  }
+  .fc-modal-card .fc-section-ref {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .fc-modal-card .fc-type { margin-bottom: 0.35rem; }
+  .fc-modal-card .fc-q { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.8rem; line-height: 1.4; }
+  .fc-modal-card .fc-a { font-size: 0.98rem; color: var(--muted); line-height: 1.4; padding: 0.6rem 0.7rem; background: var(--fc-back-bg); border-radius: 8px; display: none; }
+  .fc-modal-card .fc-a.show { display: block; color: var(--fc-back-fg); }
+  .fc-modal-actions {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .fc-modal-actions button {
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+  }
+  .fc-modal-actions button:hover { background: var(--card-hover); }
+  .fc-modal-actions .primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .fc-modal-actions .primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+
+  @media (max-width: 520px) {
+    .flash-deck { grid-template-columns: 1fr; }
+    .flash-card { height: 140px; }
+  }
+
+  /* =========================================================
+     DIAG — kompaktní znázornění intervalů na číselné ose
+     ========================================================= */
+  .diag {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0.4rem auto;
+  }
+  .diag .ax { stroke: currentColor; stroke-width: 1.4; fill: none; }
+  .diag .tk { stroke: currentColor; stroke-width: 1; fill: none; }
+  .diag .tx { font-family: inherit; font-size: 11px; fill: currentColor; text-anchor: middle; }
+  .diag .lb { font-family: inherit; font-size: 12px; font-weight: 700; text-anchor: end; }
+  .diag .iv { stroke-width: 5; fill: none; }
+  .diag .ring { fill: none; stroke-width: 2.5; }
+  .diag .cA { stroke: #2e75b6; fill: #2e75b6; }
+  .diag .cB { stroke: #d97706; fill: #d97706; }
+  .diag .cC { stroke: #16a34a; fill: #16a34a; }
+  .diag .cR { stroke: #dc2626; fill: #dc2626; }
+  .diag .ring.cA, .diag .ring.cB, .diag .ring.cC, .diag .ring.cR { fill: none; }
+  .diag text.cA, .diag text.cB, .diag text.cC, .diag text.cR { stroke: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cheatsheet — závěrečná písemná práce</h1>
+  <div class="sub">Matematika · celoroční opakování · kvinta</div>
+  <div class="controls">
+    <button onclick="document.querySelectorAll('details.topic').forEach(d=>d.open=true)">Rozbalit vše</button>
+    <button onclick="document.querySelectorAll('details.topic').forEach(d=>d.open=false)">Sbalit vše</button>
+    <button class="fc-random-btn" id="fcRandomBtn" title="Náhodná otázka ze všech sekcí">🎲 Náhodná otázka</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Přepnout motiv" title="Přepnout světlý / tmavý režim">
+      <span id="themeIcon">🌙</span><span id="themeLabel">Tmavý</span>
+    </button>
+  </div>
+</header>
+
+<script>
+(function() {
+  // Inicializace — načti uloženou preferenci, jinak auto (dle systému)
+  var root = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('cheatsheet-zaverecna-theme'); } catch (e) {}
+  if (stored === 'dark' || stored === 'light') {
+    root.setAttribute('data-theme', stored);
+  }
+
+  function currentTheme() {
+    var attr = root.getAttribute('data-theme');
+    if (attr) return attr;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function updateToggle() {
+    var t = currentTheme();
+    var icon = document.getElementById('themeIcon');
+    var label = document.getElementById('themeLabel');
+    if (t === 'dark') {
+      icon.textContent = '☀';
+      label.textContent = 'Světlý';
+    } else {
+      icon.textContent = '🌙';
+      label.textContent = 'Tmavý';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateToggle();
+    document.getElementById('themeToggle').addEventListener('click', function() {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('cheatsheet-zaverecna-theme', next); } catch (e) {}
+      updateToggle();
+    });
+  });
+})();
+</script>
+
+<main>
+
+<!-- ============================ 1) VYROKY ============================ -->
+<details class="topic" id="s1">
+  <summary><span class="num">1)</span> Výroky a logické operátory</summary>
+  <div class="content">
+
+    <h3>Co je výrok</h3>
+    <p>Tvrzení, kterému lze přiřadit jednoznačně <strong>pravdivostní hodnotu</strong> — pravda ($1$) nebo nepravda ($0$). Otázky, rozkazy nebo neurčitá tvrzení výroky nejsou.</p>
+
+    <h3>Logické operátory</h3>
+    <ul>
+      <li>$\neg a$ — <strong>negace</strong>: obrátí pravdivostní hodnotu.</li>
+      <li>$a \land b$ — <strong>konjunkce</strong> („a zároveň"): pravdivá, jen když oba.</li>
+      <li>$a \lor b$ — <strong>disjunkce</strong> („nebo"): nepravdivá, jen když oba jsou nepravdivé.</li>
+      <li>$a \Rightarrow b$ — <strong>implikace</strong> („z $a$ plyne $b$"): nepravdivá jen pro $a=1$, $b=0$.</li>
+      <li>$a \Leftrightarrow b$ — <strong>ekvivalence</strong>: pravdivá, když mají oba stejnou hodnotu.</li>
+    </ul>
+
+    <h3>Pravdivostní tabulky základních operátorů</h3>
+    <table>
+      <tr><th>$a$</th><th>$b$</th><th>$\neg a$</th><th>$a\land b$</th><th>$a\lor b$</th><th>$a\Rightarrow b$</th><th>$a\Leftrightarrow b$</th></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+    </table>
+
+    <div class="warn">Implikace $a\Rightarrow b$ je nepravdivá <strong>jen</strong> pro $a=1$, $b=0$ (z pravdy nemůže plynout lež). Ve všech ostatních případech je pravdivá. Tady vzniká nejvíc chyb.</div>
+
+    <h3>Postup u složeného výroku</h3>
+    <ul>
+      <li>Sestav pravdivostní tabulku se sloupci pro všechny mezikroky.</li>
+      <li>Pro $n$ proměnných má tabulka $2^n$ řádků.</li>
+      <li>Postupně vyplň každý mezikrok podle pravidel.</li>
+      <li>V posledním sloupci posoudíš pravdivost celého výroku.</li>
+    </ul>
+
+    <div class="example">
+      <p><span class="label">Ukázka:</span> rozhodni o pravdivosti výroku $(a \land \neg b) \Rightarrow \neg a$.</p>
+      <table>
+        <tr><th>$a$</th><th>$b$</th><th>$\neg b$</th><th>$a\land\neg b$</th><th>$\neg a$</th><th>$(a\land\neg b)\Rightarrow\neg a$</th></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+      </table>
+      <p>Poslední sloupec není samá $1$ — výrok <strong>není tautologie</strong>. (Tautologie by byla, kdyby byl pravdivý ve všech řádcích.)</p>
+    </div>
+
+    <div class="flash-section" id="fc-s1">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s1" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Co je výrok?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Tvrzení, kterému lze přiřadit jednoznačně pravdivostní hodnotu ($1$ nebo $0$). Otázky a rozkazy výroky nejsou.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s1" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Kdy je implikace $a\Rightarrow b$ nepravdivá?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Jen pro $a=1$, $b=0$. Ve všech ostatních případech je pravdivá.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s1" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Kdy je ekvivalence $a\Leftrightarrow b$ pravdivá?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Když mají oba výroky stejnou pravdivostní hodnotu ($1\Leftrightarrow 1$ nebo $0\Leftrightarrow 0$).</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s1" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Kolik je $1 \land 0$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$0$ — konjunkce je pravdivá jen, když oba.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s1" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Kolik je $1 \lor 0$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$1$ — disjunkce je pravdivá, když aspoň jeden.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s1" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Kolik řádků má pravdivostní tabulka pro $3$ proměnné?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$2^3 = 8$ řádků.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s1" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co je tautologie?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Výrok, který je pravdivý ve všech řádcích pravdivostní tabulky (vždy platí).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ====================== 2) MNOZINY A CISELNE OBORY ====================== -->
+<details class="topic" id="s2">
+  <summary><span class="num">2)</span> Množiny a číselné obory</summary>
+  <div class="content">
+
+    <h3>Číselné obory</h3>
+    <ul>
+      <li>$\mathbb{N}$ — <strong>přirozená čísla</strong>: $\{1, 2, 3, \dots\}$.</li>
+      <li>$\mathbb{Z}$ — <strong>celá čísla</strong>: $\{\dots, -2, -1, 0, 1, 2, \dots\}$.</li>
+      <li>$\mathbb{Q}$ — <strong>racionální čísla</strong>: zlomky $\dfrac{p}{q}$ pro $p, q\in\mathbb{Z}$, $q\ne 0$.</li>
+      <li>$\mathbb{R}$ — <strong>reálná čísla</strong>: $\mathbb{Q}$ plus iracionální (např. $\sqrt{2}$, $\pi$).</li>
+    </ul>
+    <p>Vztah: &nbsp;$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$.</p>
+
+    <h3>Intervaly</h3>
+    <ul>
+      <li>$\langle a;\,b\rangle$ — uzavřený (oba krajní body včetně).</li>
+      <li>$(a;\,b)$ — otevřený (oba krajní body bez).</li>
+      <li>$\langle a;\,b)$ nebo $(a;\,b\rangle$ — polouzavřené.</li>
+      <li>$\langle a;\,\infty)$, &nbsp;$(-\infty;\,a\rangle$ — neohraničené (nekonečno vždy s otevřenou závorkou).</li>
+    </ul>
+
+    <h3>Operace s množinami</h3>
+    <ul>
+      <li>$A \cap B$ — <strong>průnik</strong>: prvky, které jsou v <em>obou</em>.</li>
+      <li>$A \cup B$ — <strong>sjednocení</strong>: prvky, které jsou aspoň v <em>jedné</em>.</li>
+      <li>$A \setminus B$ — <strong>rozdíl</strong>: prvky $A$, které <em>nejsou</em> v $B$.</li>
+    </ul>
+
+    <div class="warn">Pozor na závorky! $\langle a;b\rangle$ obsahuje krajní body, $(a;b)$ ne. U $\infty$ vždy otevřená závorka — nekonečno není hodnota, kterou by množina mohla obsahovat.</div>
+
+    <h3>Práce s intervaly</h3>
+    <p>Vyznač oba intervaly na společné číselné ose. Průnik je překryv; sjednocení pokrývá vše, co je aspoň v jednom. U krajních bodů hlídej, jestli jsou v intervalu otevřené nebo uzavřené.</p>
+
+    <div class="example">
+      <p><span class="label">Ukázka:</span> Pro $A=\langle -1;\,4\rangle$, &nbsp;$B=(2;\,5)$, &nbsp;$C=(-\infty;\,0)$ urči $A\cap B$, $A\cup C$, $A\setminus B$ a doplněk $A'$ v $\mathbb{R}$.</p>
+
+      <p style="margin-top:.5rem;"><strong>$A\cap B$ — překryv obou intervalů</strong></p>
+      <svg viewBox="0 0 440 110" class="diag" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Průnik A a B">
+        <text class="lb cA" x="38" y="26">A</text>
+        <text class="lb cB" x="38" y="48">B</text>
+        <text class="lb cR" x="38" y="70" font-size="11">A∩B</text>
+        <line class="iv cA" x1="140" y1="22" x2="340" y2="22"/>
+        <circle class="cA" cx="140" cy="22" r="5"/><circle class="cA" cx="340" cy="22" r="5"/>
+        <line class="iv cB" x1="260" y1="44" x2="380" y2="44"/>
+        <circle class="ring cB" cx="260" cy="44" r="5"/><circle class="ring cB" cx="380" cy="44" r="5"/>
+        <line class="iv cR" x1="260" y1="66" x2="340" y2="66"/>
+        <circle class="ring cR" cx="260" cy="66" r="5"/><circle class="cR" cx="340" cy="66" r="5"/>
+        <line class="ax" x1="40" y1="86" x2="400" y2="86"/>
+        <line class="tk" x1="60"  y1="83" x2="60"  y2="89"/><text class="tx" x="60"  y="100">−3</text>
+        <line class="tk" x1="100" y1="83" x2="100" y2="89"/><text class="tx" x="100" y="100">−2</text>
+        <line class="tk" x1="140" y1="83" x2="140" y2="89"/><text class="tx" x="140" y="100">−1</text>
+        <line class="tk" x1="180" y1="83" x2="180" y2="89"/><text class="tx" x="180" y="100">0</text>
+        <line class="tk" x1="220" y1="83" x2="220" y2="89"/><text class="tx" x="220" y="100">1</text>
+        <line class="tk" x1="260" y1="83" x2="260" y2="89"/><text class="tx" x="260" y="100">2</text>
+        <line class="tk" x1="300" y1="83" x2="300" y2="89"/><text class="tx" x="300" y="100">3</text>
+        <line class="tk" x1="340" y1="83" x2="340" y2="89"/><text class="tx" x="340" y="100">4</text>
+        <line class="tk" x1="380" y1="83" x2="380" y2="89"/><text class="tx" x="380" y="100">5</text>
+      </svg>
+      <div class="eq center">$A\cap B = (2;\,4\rangle$</div>
+
+      <p style="margin-top:.7rem;"><strong>$A\cup C$ — vše, co je aspoň v jednom</strong></p>
+      <svg viewBox="0 0 440 110" class="diag" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sjednocení A a C">
+        <text class="lb cA" x="38" y="26">A</text>
+        <text class="lb cC" x="38" y="48">C</text>
+        <text class="lb cR" x="38" y="70" font-size="11">A∪C</text>
+        <line class="iv cA" x1="140" y1="22" x2="340" y2="22"/>
+        <circle class="cA" cx="140" cy="22" r="5"/><circle class="cA" cx="340" cy="22" r="5"/>
+        <polygon class="cC" points="42,44 56,39 56,49"/>
+        <line class="iv cC" x1="56" y1="44" x2="180" y2="44"/>
+        <circle class="ring cC" cx="180" cy="44" r="5"/>
+        <polygon class="cR" points="42,66 56,61 56,71"/>
+        <line class="iv cR" x1="56" y1="66" x2="340" y2="66"/>
+        <circle class="cR" cx="340" cy="66" r="5"/>
+        <line class="ax" x1="40" y1="86" x2="400" y2="86"/>
+        <line class="tk" x1="60"  y1="83" x2="60"  y2="89"/><text class="tx" x="60"  y="100">−3</text>
+        <line class="tk" x1="100" y1="83" x2="100" y2="89"/><text class="tx" x="100" y="100">−2</text>
+        <line class="tk" x1="140" y1="83" x2="140" y2="89"/><text class="tx" x="140" y="100">−1</text>
+        <line class="tk" x1="180" y1="83" x2="180" y2="89"/><text class="tx" x="180" y="100">0</text>
+        <line class="tk" x1="220" y1="83" x2="220" y2="89"/><text class="tx" x="220" y="100">1</text>
+        <line class="tk" x1="260" y1="83" x2="260" y2="89"/><text class="tx" x="260" y="100">2</text>
+        <line class="tk" x1="300" y1="83" x2="300" y2="89"/><text class="tx" x="300" y="100">3</text>
+        <line class="tk" x1="340" y1="83" x2="340" y2="89"/><text class="tx" x="340" y="100">4</text>
+        <line class="tk" x1="380" y1="83" x2="380" y2="89"/><text class="tx" x="380" y="100">5</text>
+      </svg>
+      <div class="eq center">$A\cup C = (-\infty;\,4\rangle$</div>
+
+      <p style="margin-top:.7rem;"><strong>$A\setminus B$ — prvky $A$, které nejsou v $B$</strong></p>
+      <svg viewBox="0 0 440 110" class="diag" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rozdíl A bez B">
+        <text class="lb cA" x="38" y="26">A</text>
+        <text class="lb cB" x="38" y="48">B</text>
+        <text class="lb cR" x="38" y="70" font-size="11">A∖B</text>
+        <line class="iv cA" x1="140" y1="22" x2="340" y2="22"/>
+        <circle class="cA" cx="140" cy="22" r="5"/><circle class="cA" cx="340" cy="22" r="5"/>
+        <line class="iv cB" x1="260" y1="44" x2="380" y2="44"/>
+        <circle class="ring cB" cx="260" cy="44" r="5"/><circle class="ring cB" cx="380" cy="44" r="5"/>
+        <line class="iv cR" x1="140" y1="66" x2="260" y2="66"/>
+        <circle class="cR" cx="140" cy="66" r="5"/><circle class="cR" cx="260" cy="66" r="5"/>
+        <line class="ax" x1="40" y1="86" x2="400" y2="86"/>
+        <line class="tk" x1="60"  y1="83" x2="60"  y2="89"/><text class="tx" x="60"  y="100">−3</text>
+        <line class="tk" x1="100" y1="83" x2="100" y2="89"/><text class="tx" x="100" y="100">−2</text>
+        <line class="tk" x1="140" y1="83" x2="140" y2="89"/><text class="tx" x="140" y="100">−1</text>
+        <line class="tk" x1="180" y1="83" x2="180" y2="89"/><text class="tx" x="180" y="100">0</text>
+        <line class="tk" x1="220" y1="83" x2="220" y2="89"/><text class="tx" x="220" y="100">1</text>
+        <line class="tk" x1="260" y1="83" x2="260" y2="89"/><text class="tx" x="260" y="100">2</text>
+        <line class="tk" x1="300" y1="83" x2="300" y2="89"/><text class="tx" x="300" y="100">3</text>
+        <line class="tk" x1="340" y1="83" x2="340" y2="89"/><text class="tx" x="340" y="100">4</text>
+        <line class="tk" x1="380" y1="83" x2="380" y2="89"/><text class="tx" x="380" y="100">5</text>
+      </svg>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:.2rem;">Bod $x=2$ je v $A$ (uzavřená), v $B$ ale není (otevřená) → patří do $A\setminus B$ (plné kolečko).</p>
+      <div class="eq center">$A\setminus B = \langle -1;\,2\rangle$</div>
+
+      <p style="margin-top:.7rem;"><strong>$A'$ — doplněk $A$ v $\mathbb{R}$ (vše, co není v $A$)</strong></p>
+      <svg viewBox="0 0 440 110" class="diag" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Doplněk A v R">
+        <text class="lb cA" x="38" y="32">A</text>
+        <text class="lb cR" x="38" y="66" font-size="11">A'</text>
+        <line class="iv cA" x1="140" y1="28" x2="340" y2="28"/>
+        <circle class="cA" cx="140" cy="28" r="5"/><circle class="cA" cx="340" cy="28" r="5"/>
+        <polygon class="cR" points="42,62 56,57 56,67"/>
+        <line class="iv cR" x1="56" y1="62" x2="140" y2="62"/>
+        <circle class="ring cR" cx="140" cy="62" r="5"/>
+        <circle class="ring cR" cx="340" cy="62" r="5"/>
+        <line class="iv cR" x1="340" y1="62" x2="384" y2="62"/>
+        <polygon class="cR" points="398,62 384,57 384,67"/>
+        <line class="ax" x1="40" y1="86" x2="400" y2="86"/>
+        <line class="tk" x1="60"  y1="83" x2="60"  y2="89"/><text class="tx" x="60"  y="100">−3</text>
+        <line class="tk" x1="100" y1="83" x2="100" y2="89"/><text class="tx" x="100" y="100">−2</text>
+        <line class="tk" x1="140" y1="83" x2="140" y2="89"/><text class="tx" x="140" y="100">−1</text>
+        <line class="tk" x1="180" y1="83" x2="180" y2="89"/><text class="tx" x="180" y="100">0</text>
+        <line class="tk" x1="220" y1="83" x2="220" y2="89"/><text class="tx" x="220" y="100">1</text>
+        <line class="tk" x1="260" y1="83" x2="260" y2="89"/><text class="tx" x="260" y="100">2</text>
+        <line class="tk" x1="300" y1="83" x2="300" y2="89"/><text class="tx" x="300" y="100">3</text>
+        <line class="tk" x1="340" y1="83" x2="340" y2="89"/><text class="tx" x="340" y="100">4</text>
+        <line class="tk" x1="380" y1="83" x2="380" y2="89"/><text class="tx" x="380" y="100">5</text>
+      </svg>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:.2rem;">Hraniční body $-1$ a $4$ jsou v $A$, takže do $A'$ <strong>nepatří</strong> — prázdná kolečka.</p>
+      <div class="eq center">$A' = (-\infty;\,-1) \cup (4;\,\infty)$</div>
+
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:.7rem;">Konvence: <strong>plné kolečko</strong> = bod do množiny patří; <strong>prázdné kolečko</strong> = bod nepatří; <strong>šipka</strong> = pokračuje do $\pm\infty$.</p>
+    </div>
+
+    <div class="flash-section" id="fc-s2">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s2" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Co označují $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$\mathbb{N}$ = přirozená, $\mathbb{Z}$ = celá, $\mathbb{Q}$ = racionální, $\mathbb{R}$ = reálná. Platí $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s2" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jak se zapíše uzavřený interval od $a$ do $b$? A otevřený?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Uzavřený $\langle a;b\rangle$, otevřený $(a;b)$. Polo: $\langle a;b)$, $(a;b\rangle$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s2" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak najdeš $A\cap B$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Najdi překryv obou množin na číselné ose; výsledek je společná část.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s2" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak najdeš $A\cup B$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Spoj obě množiny; výsledek pokrývá vše, co je aspoň v jedné.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s2" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">$\langle -1;4\rangle \cap (2;5) = ?$</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$(2;\,4\rangle$ — vyšší dolní mez je $2$ bez, nižší horní $4$ včetně.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s2" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">$\langle -1;4\rangle \cup (-\infty;0) = ?$</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$(-\infty;\,4\rangle$ — intervaly se překrývají, sjednocení je souvislé.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s2" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Pozor — jaká závorka u $\infty$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Vždy <strong>otevřená</strong>: $\langle a;\infty)$, $(-\infty;a\rangle$. Nekonečno není hodnota.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ====================== 3) MOCNINY A ODMOCNINY ====================== -->
+<details class="topic" id="s3">
+  <summary><span class="num">3)</span> Mocniny a odmocniny</summary>
+  <div class="content">
+
+    <h3>Mocniny — základní pravidla</h3>
+    <div class="eq center">$a^m \cdot a^n = a^{m+n} \qquad \dfrac{a^m}{a^n} = a^{m-n}$</div>
+    <div class="eq center">$(a^m)^n = a^{m\cdot n} \qquad a^0 = 1 \qquad a^{-n} = \dfrac{1}{a^n}$</div>
+    <div class="eq center">$(a\cdot b)^n = a^n \cdot b^n \qquad \left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$</div>
+
+    <h3>Odmocniny a racionální mocniny</h3>
+    <div class="eq center">$\sqrt[n]{a} = a^{1/n} \qquad \sqrt[n]{a^m} = a^{m/n}$</div>
+    <div class="eq center">$\sqrt{a\cdot b} = \sqrt{a}\cdot\sqrt{b} \qquad \sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$</div>
+
+    <div class="warn">Pravidla platí spolehlivě pro <strong>$a>0$</strong>. $\sqrt{a^2}=|a|$ — odmocnina je vždy nezáporná. Sudé odmocniny ze záporných čísel v $\mathbb{R}$ neexistují.</div>
+
+    <h3>Strategie u složitých výrazů</h3>
+    <ul>
+      <li>Převeď všechny odmocniny na <strong>racionální mocniny</strong> ($\sqrt{a}=a^{1/2}$, $\sqrt[3]{a^2}=a^{2/3}$ atd.).</li>
+      <li>Použij pravidla pro mocniny (sčítej exponenty u násobení, odečítej u dělení, násob u mocniny mocniny).</li>
+      <li>Výsledek nejlépe zapiš jako jednu mocninu (případně zpět jako odmocninu).</li>
+    </ul>
+
+    <div class="example">
+      <p><span class="label">Ukázka:</span> pro $a>0$ zjednoduš $\sqrt{a \cdot \sqrt[3]{a^4}}$ a zapiš jako mocninu z $a$.</p>
+      <p>$\sqrt[3]{a^4} = a^{4/3}$. &nbsp; Pak $a\cdot a^{4/3} = a^{1+4/3} = a^{7/3}$.</p>
+      <p>$\sqrt{a^{7/3}} = a^{7/3 \cdot 1/2} = a^{7/6}$.</p>
+      <div class="eq center">$\sqrt{a \cdot \sqrt[3]{a^4}} = a^{7/6}$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s3">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s3" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jaký je vztah mezi odmocninou a mocninou?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$\sqrt[n]{a} = a^{1/n}$; &nbsp;$\sqrt[n]{a^m} = a^{m/n}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s3" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Čemu se rovná $a^0$ a $a^{-n}$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$a^0 = 1$ (pro $a\ne 0$); &nbsp;$a^{-n} = \dfrac{1}{a^n}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s3" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak zjednodušíš výraz s vnořenými odmocninami?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Převedeš vše na racionální mocniny, sečteš/odečteš/násobíš exponenty podle pravidel, výsledek zapíšeš jako jednu mocninu.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s3" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Čemu se rovná $\sqrt{a^2}$ pro $a\in\mathbb{R}$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$|a|$ (absolutní hodnota — odmocnina je vždy nezáporná).</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s3" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">$2^{-3} = ?$</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$\dfrac{1}{8}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s3" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">$a^{1/2} \cdot a^{1/3} = ?$ (pro $a>0$)</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$a^{1/2+1/3} = a^{5/6}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s3" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Kdy pravidla pro mocniny platí spolehlivě?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Pro $a>0$. U záporných základů a sudých odmocnin pozor — sudá odmocnina ze záporného čísla v $\mathbb{R}$ neexistuje.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ====================== 4) VYRAZY A ROZKLADY ====================== -->
+<details class="topic" id="s4">
+  <summary><span class="num">4)</span> Algebraické výrazy a rozklady na součin</summary>
+  <div class="content">
+
+    <h3>Roznásobování závorek</h3>
+    <div class="eq center">$(a+b)(c+d) = ac + ad + bc + bd$</div>
+    <p>Každý s každým. Pozor na znaménka: $(a-b)(c-d) = ac - ad - bc + bd$.</p>
+
+    <h3>Vzorce — musíš znát zpaměti</h3>
+    <div class="eq center">$(a+b)^2 = a^2 + 2ab + b^2 \qquad (a-b)^2 = a^2 - 2ab + b^2$</div>
+    <div class="eq center">$a^2 - b^2 = (a-b)(a+b)$</div>
+
+    <h3>Rozklad na součin</h3>
+    <ul>
+      <li>Nejdřív vytkni společného činitele.</li>
+      <li>Pak zkus vzorce ($a^2-b^2$ nebo úplný čtverec).</li>
+      <li>Kvadratický trojčlen $x^2+px+q$: hledej čísla $x_1, x_2$ s vlastnostmi $x_1+x_2=-p$, &nbsp;$x_1\cdot x_2=q$ (Viète) → rozklad $(x-x_1)(x-x_2)$.</li>
+    </ul>
+
+    <div class="example">
+      <p><span class="label">Ukázka — rozklady:</span></p>
+      <p>$x^4-16 = (x^2-4)(x^2+4) = (x-2)(x+2)(x^2+4)$ &nbsp;(dvojí použití $a^2-b^2$).</p>
+      <p>$x^2+5x+6$: hledám čísla se součtem $-5$ a součinem $6$ — to jsou $-2$ a $-3$. &nbsp;$x^2+5x+6 = (x+2)(x+3)$.</p>
+      <p>$2x^3-18x = 2x(x^2-9) = 2x(x-3)(x+3)$ &nbsp;(vytknutí + vzorec).</p>
+    </div>
+
+    <h3>Zlomky s proměnnou</h3>
+    <ul>
+      <li>Krátíme jen <strong>společné činitele</strong> celého výrazu (ne sčítance!).</li>
+      <li>U sčítání hledáme společný jmenovatel — často po rozkladu jmenovatelů.</li>
+      <li><strong>Podmínky</strong> (jmenovatel $\ne 0$) piš hned na začátku.</li>
+    </ul>
+    <div class="warn">$(x+a)/a$ <strong>nelze</strong> krátit $a$ — v čitateli je $x$ jako součet, ne jako součin. Krátit lze jen, když je nahoře i dole skutečně tentýž činitel.</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — zlomky s proměnnou:</span> zjednoduš $\left(\dfrac{x}{x-2} - \dfrac{2}{x+2}\right) \cdot \dfrac{x+2}{x}$.</p>
+      <p>Podmínky: &nbsp;$x\ne 0,\ x\ne 2,\ x\ne -2$.</p>
+      <p>Společný jmenovatel v závorce: $(x-2)(x+2)$.</p>
+      <div class="eq center">$= \dfrac{x(x+2) - 2(x-2)}{(x-2)(x+2)} \cdot \dfrac{x+2}{x} = \dfrac{x^2+2x-2x+4}{(x-2)(x+2)} \cdot \dfrac{x+2}{x}$</div>
+      <div class="eq center">$= \dfrac{x^2+4}{(x-2)(x+2)} \cdot \dfrac{x+2}{x} = \dfrac{x^2+4}{x(x-2)}$</div>
+    </div>
+
+    <h3>Definiční obor složitějšího výrazu</h3>
+    <p>Pokud výraz obsahuje <strong>i odmocninu, i zlomek</strong>, kombinuj obě podmínky: výraz pod odmocninou $\ge 0$ <em>a zároveň</em> jmenovatel $\ne 0$. Výsledný definiční obor je <strong>průnik</strong>.</p>
+
+    <div class="example">
+      <p><span class="label">Ukázka — definiční obor:</span> &nbsp;urči $D$ výrazu $\sqrt{\dfrac{x+1}{x-4}}$.</p>
+      <p>Pod odmocninou musí být <strong>nezáporný</strong> výraz, zároveň jmenovatel <strong>nesmí být</strong> nulový. Tedy:</p>
+      <div class="eq center">$\dfrac{x+1}{x-4} \ge 0 \quad\text{a zároveň}\quad x \ne 4$</div>
+      <p>Nulové body: čitatel $x=-1$, jmenovatel $x=4$. Tabulka znamének:</p>
+      <table>
+        <tr><th></th><th>$(-\infty;\,-1)$</th><th>$(-1;\,4)$</th><th>$(4;\,\infty)$</th></tr>
+        <tr><td>$x+1$</td><td>$-$</td><td>$+$</td><td>$+$</td></tr>
+        <tr><td>$x-4$</td><td>$-$</td><td>$-$</td><td>$+$</td></tr>
+        <tr><td>$\dfrac{x+1}{x-4}$</td><td>$+$</td><td>$-$</td><td>$+$</td></tr>
+      </table>
+      <p>Hledám $\ge 0$. V bodě $x=-1$ je čitatel $=0$, zlomek $=0$, odmocnina $\sqrt{0}=0$ — definováno, <strong>zahrnu</strong>. &nbsp;V bodě $x=4$ jmenovatel $=0$ — <strong>vyloučím</strong>.</p>
+      <div class="eq center">$D = (-\infty;\,-1\rangle \cup (4;\,\infty)$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s4">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s4" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jaké jsou tři základní rozkladové vzorce?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$(a+b)^2 = a^2+2ab+b^2$; &nbsp;$(a-b)^2 = a^2-2ab+b^2$; &nbsp;$a^2-b^2 = (a-b)(a+b)$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s4" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak rozložíš kvadratický trojčlen $x^2+px+q$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Hledáš čísla $x_1, x_2$ se součtem $-p$ a součinem $q$ (Viète). Pak $x^2+px+q = (x-x_1)(x-x_2)$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s4" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak sečteš dva zlomky s proměnnou ve jmenovateli?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Najdi společný jmenovatel (rozklad nebo vytýkání), převeď oba zlomky, sečti čitatele, krať. Nezapomeň na podmínky.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s4" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Můžeš krátit v $\dfrac{x+a}{a}$ hodnotu $a$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a"><strong>Ne!</strong> V čitateli je $x$ jako součet, ne součin. Krátit lze jen společné činitele celého výrazu.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s4" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Rozlož $4x^2 - 9$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$(2x-3)(2x+3)$ — rozdíl čtverců, $4x^2=(2x)^2$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s4" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Rozlož $x^2 + 6x + 9$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$(x+3)^2$ — úplný čtverec, $2\cdot 3 \cdot x = 6x$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s4" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Rozlož $x^2 - 8x + 15$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Hledám součet $8$, součin $15$ — čísla $3$ a $5$. $(x-3)(x-5)$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s4" data-card-idx="7" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Rozlož $x^4 - 16$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$(x^2-4)(x^2+4) = (x-2)(x+2)(x^2+4)$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s4" data-card-idx="8" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Jaký je definiční obor výrazu $\dfrac{\sqrt{x-1}}{x^2-1}$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$x-1\ge 0$ ($x\ge 1$) a zároveň $x^2-1\ne 0$ ($x\ne\pm 1$). Průnik: $x>1$, tj. $D=(1;\,\infty)$.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ============== 5) LINEARNI A RACIONALNI ROVNICE/NEROVNICE ============== -->
+<details class="topic" id="s5">
+  <summary><span class="num">5)</span> Lineární a racionální rovnice a nerovnice</summary>
+  <div class="content">
+
+    <h3>Lineární rovnice</h3>
+    <ul>
+      <li>Roznásob závorky, zbav se zlomků (vynásob společným jmenovatelem všech členů).</li>
+      <li>Neznámou na jednu stranu, čísla na druhou.</li>
+      <li>Vyděl koeficientem u $x$. &nbsp;Speciální: $0=0$ → $K=\mathbb{R}$, &nbsp;$0=\text{nenulové}$ → $K=\emptyset$.</li>
+    </ul>
+
+    <h3>Lineární nerovnice</h3>
+    <p>Postup stejný jako u rovnice, ale:</p>
+    <div class="warn">Při násobení nebo dělení <strong>záporným</strong> číslem se znaménko nerovnosti <strong>otáčí</strong> ($<$ se mění na $>$ a naopak).</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — lineární nerovnice:</span> &nbsp;$\dfrac{x+3}{2} - \dfrac{x-2}{3} < 5$.</p>
+      <p>Vynásobím $6$: &nbsp;$3(x+3) - 2(x-2) < 30$.</p>
+      <p>$3x+9 - 2x+4 < 30 \;\Rightarrow\; x+13 < 30 \;\Rightarrow\; x < 17$.</p>
+      <div class="eq center">$K = (-\infty;\,17)$</div>
+    </div>
+
+    <h3>Racionální rovnice (neznámá ve jmenovateli)</h3>
+    <ul>
+      <li><strong>Podmínky</strong> (jmenovatel $\ne 0$) napiš na začátku.</li>
+      <li>Vynásob obě strany společným jmenovatelem.</li>
+      <li>Vyřeš vzniklou rovnici.</li>
+      <li>Výsledek <strong>zkontroluj s podmínkami</strong> — pokud se s nimi tluče, vyřaď.</li>
+    </ul>
+
+    <div class="example">
+      <p><span class="label">Ukázka — speciální typ $\dfrac{A}{B}=0$:</span> &nbsp;$\dfrac{(x-3)(x+5)}{x-3}=0$.</p>
+      <p>Podmínka: &nbsp;$x \ne 3$. &nbsp;Zlomek je nulový, právě když <strong>čitatel je nulový</strong> (a jmenovatel přitom nenulový).</p>
+      <p>Čitatel je již rozložený na součin: &nbsp;$(x-3)(x+5)=0 \;\Rightarrow\; x=3$ nebo $x=-5$. &nbsp;$x=3$ však porušuje podmínku — vyřadit.</p>
+      <div class="eq center">$K = \{-5\}$</div>
+    </div>
+
+    <h3>Racionální nerovnice $\dfrac{A}{B} \gtrless 0$</h3>
+    <ul>
+      <li>Napiš podmínky ($B\ne 0$).</li>
+      <li>Najdi <strong>nulové body</strong> čitatele $A$ i jmenovatele $B$.</li>
+      <li>Rozděl číselnou osu na intervaly a urči znaménko $A/B$ na každém z nich (tabulka znamének).</li>
+      <li>Vyber intervaly, kde je nerovnost splněná. Bod, ve kterém jmenovatel = 0, nikdy nezahrnuj.</li>
+    </ul>
+    <div class="warn">Nerovnost <strong>nesmíš násobit výrazem s neznámou</strong>, dokud neznáš jeho znaménko. Buď rozděl podle případů, nebo převeď vše na nulovou stranu a analyzuj přes nulové body.</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — racionální nerovnice:</span> &nbsp;$\dfrac{x-2}{x+1} \ge 0$.</p>
+      <p>Podmínka: &nbsp;$x \ne -1$. &nbsp;Nulový bod čitatele: $x=2$; jmenovatele: $x=-1$.</p>
+      <table>
+        <tr><th></th><th>$(-\infty;\,-1)$</th><th>$(-1;\,2)$</th><th>$(2;\,\infty)$</th></tr>
+        <tr><td>$x-2$</td><td>$-$</td><td>$-$</td><td>$+$</td></tr>
+        <tr><td>$x+1$</td><td>$-$</td><td>$+$</td><td>$+$</td></tr>
+        <tr><td>$\dfrac{x-2}{x+1}$</td><td>$+$</td><td>$-$</td><td>$+$</td></tr>
+      </table>
+      <p>Hledám $\ge 0$. V bodě $x=2$ je čitatel $=0$ (zahrnu); v bodě $x=-1$ jmenovatel $=0$ (vyloučím).</p>
+      <div class="eq center">$K = (-\infty;\,-1) \cup \langle 2;\,\infty)$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s5">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="W" data-section="s5" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co se stane s nerovností při násobení záporným číslem?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Otáčí se znaménko nerovnosti ($<$ se mění na $>$ a naopak).</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s5" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš rovnici se zlomky?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Vynásobíš obě strany společným jmenovatelem <em>všech</em> členů a řešíš jako lineární rovnici.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s5" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co napíšeš na začátek u rovnice s neznámou ve jmenovateli?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a"><strong>Podmínky</strong> (jmenovatel $\ne 0$). Výsledek pak zkontroluješ — pokud porušuje podmínku, vyřadíš ho.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s5" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš racionální nerovnici $\dfrac{A}{B}\ge 0$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Najdi nulové body $A$ a $B$, sestav tabulku znamének na intervalech, sjednoť kde je nerovnost splněná. Bod, kde $B=0$, nikdy nezahrnuj.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s5" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Kdy je zlomek $\dfrac{A}{B}$ kladný?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Když mají $A$ i $B$ stejné znaménko (oba kladné nebo oba záporné).</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s5" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Vyřeš $x - 5 < 3x + 1$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$-6 < 2x \Rightarrow x > -3$. &nbsp;$K = (-3;\infty)$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s5" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Můžeš násobit nerovnost výrazem s neznámou?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Pozor — neznáš jeho znaménko! Buď rozděl podle případů, nebo převeď vše na nulovou stranu a analyzuj přes tabulku znamének.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s5" data-card-idx="7" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš rovnici tvaru $\dfrac{A}{B}=0$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Napiš podmínku $B\ne 0$, pak řeš $A=0$ a vyřaď ty kořeny, které porušují podmínku.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s5" data-card-idx="8" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Vyřeš $\dfrac{x^2-1}{x-1}=0$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Podm. $x\ne 1$. Čitatel $=0$: $(x-1)(x+1)=0 \Rightarrow x=\pm 1$. $x=1$ porušuje podmínku → vyřadit. $K=\{-1\}$.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ============== 6) KVADRATICKE ROVNICE A NEROVNICE ============== -->
+<details class="topic" id="s6">
+  <summary><span class="num">6)</span> Kvadratické rovnice a nerovnice</summary>
+  <div class="content">
+
+    <div class="demo">
+      <span class="demo-title">Připomenutí — diskriminant</span>
+      <p>Pro $ax^2+bx+c=0$ &nbsp;($a\ne 0$): &nbsp;$D=b^2-4ac$, &nbsp;$x_{1,2}=\dfrac{-b\pm\sqrt{D}}{2a}$.</p>
+      <p>$D>0$ → dva různé reálné kořeny · &nbsp;$D=0$ → jeden (dvojnásobný) $x=-\dfrac{b}{2a}$ · &nbsp;$D<0$ → žádný reálný kořen.</p>
+    </div>
+
+    <h3>Speciální typy bez diskriminantu</h3>
+    <ul>
+      <li><strong>$ax^2 + bx = 0$</strong> (chybí absolutní člen): vytkni $x$ → $x(ax+b)=0$ → $x=0$ nebo $x=-b/a$.</li>
+      <li><strong>$ax^2 + c = 0$</strong> (chybí $bx$): $x^2 = -c/a$, &nbsp;tedy $x=\pm\sqrt{-c/a}$ pro $-c/a\ge 0$.</li>
+    </ul>
+
+    <div class="example">
+      <p><span class="label">Ukázka — bez absolutního členu (vytknutí $x$):</span> &nbsp;$x^2 + 4x = 0$.</p>
+      <p>Vytkni $x$: &nbsp;$x(x+4)=0$. &nbsp;Součin je nulový, právě když je nulový aspoň jeden činitel.</p>
+      <div class="eq center">$x = 0 \quad \text{nebo} \quad x = -4 \qquad K = \{-4;\,0\}$</div>
+    </div>
+
+    <h3>Viètovy vzorce</h3>
+    <p>Pro kořeny $x_1, x_2$ rovnice $ax^2+bx+c=0$ platí:</p>
+    <div class="eq center">$x_1 + x_2 = -\dfrac{b}{a} \qquad x_1 \cdot x_2 = \dfrac{c}{a}$</div>
+    <p>Pro $a=1$ (rovnice $x^2+px+q=0$): &nbsp;$x_1+x_2=-p$, &nbsp;$x_1\cdot x_2=q$. &nbsp;Užitečné pro rychlý rozklad jednoduchých trojčlenů.</p>
+
+    <h3>Kvadratická nerovnice</h3>
+    <ul>
+      <li>Převeď vše na nulovou stranu: $ax^2+bx+c \gtrless 0$.</li>
+      <li><strong>Rozlož levou stranu na součin</strong>: $a(x-x_1)(x-x_2)$ (najdi kořeny).</li>
+      <li>Sestav <strong>tabulku znamének</strong> jednotlivých činitelů a jejich součinu na intervalech daných nulovými body.</li>
+      <li>Vyber intervaly, kde součin splňuje danou nerovnost. U $\le$ a $\ge$ zahrň nulové body, u $<$ a $>$ je vyluč.</li>
+    </ul>
+
+    <div class="warn">Tabulka znamének je <strong>spolehlivější</strong> než představa paraboly — funguje stejně pro lineární, kvadratické i racionální nerovnice (sekce 5). Když nejde rozložit (např. $D<0$ pro reálný kořen), výraz nemění znaménko — ověř jedno dosazení a rozhodni o celém $\mathbb{R}$.</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — kvadratická rovnice (diskriminant):</span> &nbsp;$2x^2 - 5x + 2 = 0$.</p>
+      <p>$D = (-5)^2 - 4\cdot 2\cdot 2 = 25 - 16 = 9$, &nbsp;$\sqrt{D}=3$.</p>
+      <p>$x_{1,2} = \dfrac{5 \pm 3}{4}$ &nbsp;→&nbsp; $x_1 = 2$, &nbsp;$x_2 = \dfrac{1}{2}$.</p>
+      <div class="eq center">$K = \left\{\dfrac{1}{2};\;2\right\}$</div>
+    </div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — kvadratická nerovnice:</span> &nbsp;$(x-2)(x+3) \le 0$.</p>
+      <p>Součin už je rozložený. Nulové body: $x=-3$ a $x=2$.</p>
+      <table>
+        <tr><th></th><th>$(-\infty;\,-3)$</th><th>$(-3;\,2)$</th><th>$(2;\,\infty)$</th></tr>
+        <tr><td>$x-2$</td><td>$-$</td><td>$-$</td><td>$+$</td></tr>
+        <tr><td>$x+3$</td><td>$-$</td><td>$+$</td><td>$+$</td></tr>
+        <tr><td>$(x-2)(x+3)$</td><td>$+$</td><td>$-$</td><td>$+$</td></tr>
+      </table>
+      <p>Hledám $\le 0$ — záporné hodnoty nebo nulu. Záporné na intervalu $(-3;\,2)$, nulové v bodech $x=-3$ a $x=2$ (oba zahrnuji).</p>
+      <div class="eq center">$K=\langle -3;\,2\rangle$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s6">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s6" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jak zní vzorec pro diskriminant a co znamená?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$D=b^2-4ac$ pro $ax^2+bx+c=0$. &nbsp;$D>0$ dvě řešení, $D=0$ jedno (dvojnásobné), $D<0$ žádné reálné.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s6" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Co říkají Viètovy vzorce?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Pro $ax^2+bx+c=0$: $x_1+x_2=-\dfrac{b}{a}$ a $x_1\cdot x_2=\dfrac{c}{a}$. Pro $a=1$: součet $=-p$, součin $=q$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s6" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš rovnici $ax^2+bx=0$ (bez absolutního členu)?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Vytkneš $x$: $x(ax+b)=0$ → $x=0$ nebo $x=-\dfrac{b}{a}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s6" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš kvadratickou nerovnici?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Převedeš na nulovou stranu, rozložíš na součin, sestavíš tabulku znamének činitelů a vybereš intervaly, kde součin splňuje danou nerovnost.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s6" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Vyřeš $x^2 = 4$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$x = \pm 2$. &nbsp;$K=\{-2;\,2\}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s6" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">$x^2 + x + 1 = 0$. Má reálná řešení?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$D = 1 - 4 = -3 < 0$ → nemá reálná řešení, $K=\emptyset$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s6" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Proč u kvadratické nerovnice spíš tabulka znamének než parabola?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Tabulka znamének je spolehlivější — funguje stejně pro lineární, kvadratické i racionální nerovnice. Parabola se snadno splete u znaménka koeficientu $a$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s6" data-card-idx="7" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Vyřeš $x^2 - 2x = 0$.</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Vytkni $x$: &nbsp;$x(x-2)=0$ → $x=0$ nebo $x=2$. &nbsp;$K=\{0;\,2\}$.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ============== 7) ROVNICE S ABSOLUTNI HODNOTOU ============== -->
+<details class="topic" id="s7">
+  <summary><span class="num">7)</span> Rovnice s absolutní hodnotou</summary>
+  <div class="content">
+
+    <h3>Co je absolutní hodnota</h3>
+    <p>Vzdálenost od nuly: &nbsp;$|A| = A$ pro $A \ge 0$, &nbsp;$|A| = -A$ pro $A < 0$. &nbsp;Výsledek je vždy nezáporný.</p>
+
+    <h3>Jednoduchý typ $|A| = B$ &nbsp;($B$ číslo)</h3>
+    <ul>
+      <li>$B < 0$ → bez řešení (absolutní hodnota nemůže být záporná).</li>
+      <li>$B = 0$ → $A = 0$.</li>
+      <li>$B > 0$ → $A = B$ nebo $A = -B$.</li>
+    </ul>
+
+    <h3>Postup u rovnice s $|A(x)|$</h3>
+    <ul>
+      <li>Najdi <strong>nulový bod</strong> výrazu uvnitř $|\cdot|$ (kde se mění znaménko).</li>
+      <li>Rozděl řešení na případy podle znaménka tohoto výrazu.</li>
+      <li>V každém případě nahraď $|\cdot|$ podle pravidla a vyřeš.</li>
+      <li>U každého výsledku ověř, že splňuje <strong>podmínku případu</strong>.</li>
+    </ul>
+
+    <h3>Více absolutních hodnot</h3>
+    <p>Najdi nulové body <em>všech</em> $|\cdot|$, rozděl číselnou osu na intervaly. Na každém intervalu jsou znaménka všech výrazů uvnitř $|\cdot|$ pevná — nahraď je a řeš.</p>
+
+    <div class="warn">V každém případě ověř <strong>podmínku platnosti</strong>. Výsledek, který ji nesplňuje, do případu nepatří — vyřaď ho.</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — jedna absolutní hodnota:</span> &nbsp;$|x-2| = 3-x$.</p>
+      <p>Nulový bod: &nbsp;$x=2$.</p>
+      <p><strong>Případ $x \ge 2$:</strong> &nbsp;$|x-2| = x-2$. &nbsp;Rovnice: $x-2 = 3-x \Rightarrow 2x=5 \Rightarrow x=\dfrac{5}{2}$. &nbsp;Splňuje $\dfrac{5}{2}\ge 2$ ✓.</p>
+      <p><strong>Případ $x < 2$:</strong> &nbsp;$|x-2| = 2-x$. &nbsp;Rovnice: $2-x = 3-x \Rightarrow 2=3$ — nepravda. Žádné řešení v tomto případě.</p>
+      <div class="eq center">$K = \left\{\dfrac{5}{2}\right\}$</div>
+    </div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — více absolutních hodnot:</span> &nbsp;$|x| + |x-1| = 3$.</p>
+      <p>Nulové body: $x=0$ a $x=1$. Tři intervaly:</p>
+      <p><strong>$x<0$:</strong> &nbsp;$|x|=-x$, $|x-1|=1-x$. &nbsp;$-x+(1-x)=3 \Rightarrow -2x+1=3 \Rightarrow x=-1$ &nbsp;($<0$ ✓).</p>
+      <p><strong>$0\le x<1$:</strong> &nbsp;$|x|=x$, $|x-1|=1-x$. &nbsp;$x+(1-x)=1$. &nbsp;$1=3$ — nepravda.</p>
+      <p><strong>$x\ge 1$:</strong> &nbsp;$|x|=x$, $|x-1|=x-1$. &nbsp;$x+(x-1)=3 \Rightarrow 2x=4 \Rightarrow x=2$ &nbsp;($\ge 1$ ✓).</p>
+      <div class="eq center">$K = \{-1;\;2\}$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s7">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s7" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Co znamená $|A|$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Vzdálenost od nuly: $|A|=A$ pro $A\ge 0$, $|A|=-A$ pro $A<0$. Výsledek je vždy nezáporný.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s7" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš $|A|=B$ pro $B>0$ číslo?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Dvě možnosti: $A=B$ nebo $A=-B$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s7" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Má rovnice $|x|=-2$ řešení?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Ne — absolutní hodnota nemůže být záporná. $K=\emptyset$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s7" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš rovnici s $|A(x)|$ obsahující neznámou?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Najdi nulový bod uvnitř $|\cdot|$, rozděl na případy podle znaménka, v každém vyřeš a ověř podmínku případu.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s7" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co s výsledkem, který nesplňuje podmínku svého případu?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Vyřadíš ho — do daného případu nepatří, i když čísla „vyšla“.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s7" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš rovnici s více absolutními hodnotami?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Najdi nulové body všech $|\cdot|$, rozděl $\mathbb{R}$ na intervaly, na každém zjednoduš všechny $|\cdot|$ a vyřeš. U každého řešení ověř podmínky.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s7" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">$|x|=3$ → ?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$x=3$ nebo $x=-3$.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ====================== 8) IRACIONALNI ROVNICE ====================== -->
+<details class="topic" id="s8">
+  <summary><span class="num">8)</span> Iracionální rovnice — neznámá pod odmocninou</summary>
+  <div class="content">
+
+    <h3>O co jde</h3>
+    <p>Rovnice, ve kterých se neznámá vyskytuje <strong>pod odmocninou</strong>. Odmocniny se zbavíme <strong>umocněním obou stran</strong>.</p>
+    <div class="warn">Umocnění <strong>není ekvivalentní úprava</strong> — může přidat falešné kořeny. Z nepravdivého $2=-2$ vznikne umocněním pravdivé $4=4$. Proto je nutná kontrola.</div>
+
+    <div class="demo">
+      <span class="demo-title">Připomenutí — podmínky</span>
+      <p>Výraz pod druhou odmocninou musí být $\ge 0$. Samotná odmocnina je vždy $\ge 0$ — nemůže se rovnat zápornému číslu.</p>
+    </div>
+
+    <h3>Postup — umocnění a zkouška</h3>
+    <ul>
+      <li>Osamostatni odmocninu na jedné straně rovnice.</li>
+      <li>Umocni obě strany — zbavíš se odmocniny.</li>
+      <li>Vyřeš vzniklou rovnici (často kvadratickou).</li>
+      <li><strong>Zkouška:</strong> každý kořen dosaď do <em>původní</em> rovnice; falešné vyřaď.</li>
+    </ul>
+    <div class="warn">Zkouška u iracionální rovnice <strong>není volitelná</strong> — je součástí řešení. Je-li jedna strana zjevně záporná a druhá (odmocnina) nezáporná, rovnice nemá řešení.</div>
+
+    <h3>Více odmocnin</h3>
+    <p>Osamostatni jednu odmocninu, umocni; pak osamostatni další odmocninu a umocni znovu. Každé umocnění odstraní jednu odmocninu.</p>
+
+    <div class="example">
+      <p><span class="label">Ukázka — jedna odmocnina:</span> řeš v $\mathbb{R}$ rovnici $\sqrt{x+3} = x-3$.</p>
+      <div class="eq center">$x+3 = (x-3)^2 = x^2-6x+9$</div>
+      <div class="eq center">$x^2-7x+6=0 \;\Rightarrow\; (x-1)(x-6)=0$, &nbsp;tedy $x=1$ nebo $x=6$.</div>
+      <p>Zkouška $x=1$: &nbsp;$\sqrt{4}=2$, &nbsp;$x-3=-2$ &nbsp;→&nbsp; $2\ne -2$ &nbsp;→&nbsp; <strong>falešný kořen</strong>.</p>
+      <p>Zkouška $x=6$: &nbsp;$\sqrt{9}=3$, &nbsp;$x-3=3$ &nbsp;→&nbsp; $3=3$ ✓</p>
+      <div class="eq center">$K=\{6\}$</div>
+    </div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — dvě odmocniny:</span> řeš v $\mathbb{R}$ rovnici $\sqrt{x+5} - \sqrt{x} = 1$.</p>
+      <p>Osamostatním první odmocninu: &nbsp;$\sqrt{x+5} = 1 + \sqrt{x}$.</p>
+      <p>Umocním obě strany: &nbsp;$x+5 = (1+\sqrt{x})^2 = 1 + 2\sqrt{x} + x$.</p>
+      <p>Zbylou odmocninu osamostatním a umocním znovu: &nbsp;$5 = 1 + 2\sqrt{x} \Rightarrow \sqrt{x}=2 \Rightarrow x=4$.</p>
+      <p>Zkouška: &nbsp;$\sqrt{9} - \sqrt{4} = 3-2 = 1$ ✓</p>
+      <div class="eq center">$K=\{4\}$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s8">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="W" data-section="s8" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Proč je u iracionálních rovnic zkouška povinná?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Umocnění obou stran není ekvivalentní úprava — může přidat falešné kořeny.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s8" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jaký je postup u iracionální rovnice?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Osamostatni odmocninu, umocni obě strany, vyřeš vzniklou rovnici, zkontroluj zkouškou v původní rovnici.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s8" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš rovnici se dvěma nebo více odmocninami?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Osamostatni jednu odmocninu, umocni; pak osamostatni další a umocni znovu. Každé umocnění odstraní jednu odmocninu.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s8" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co napíšeš na začátek řešení iracionální rovnice?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Podmínky — výraz pod každou odmocninou musí být $\ge 0$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s8" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Má rovnice $\sqrt{x-1} = -3$ řešení?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Ne — odmocnina je vždy $\ge 0$, nemůže se rovnat $-3$. &nbsp;$K=\emptyset$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s8" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Pro jaké $x$ je $\sqrt{x}$ definované v $\mathbb{R}$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Pro $x \ge 0$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s8" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Po umocnění vyšly $x_1=2$ a $x_2=7$; zkouška projde jen pro $x_2=7$. Co s $x_1=2$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Je to falešný kořen — vyřadíš ho. $K=\{7\}$.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- =================== 9) SOUSTAVY LINEÁRNÍCH ROVNIC =================== -->
+<details class="topic" id="s9">
+  <summary><span class="num">9)</span> Soustavy lineárních rovnic</summary>
+  <div class="content">
+
+    <div class="warn">Každou rovnici nejprve uprav do co nejjednoduššího tvaru: roznásob závorky, zbav se zlomků, sečti stejné členy.</div>
+
+    <h3>Dvě rovnice o dvou neznámých — tři metody</h3>
+    <ul>
+      <li><strong>Dosazovací</strong> — z jedné rovnice vyjádři jednu neznámou, dosaď do druhé.</li>
+      <li><strong>Srovnávací</strong> — z obou rovnic vyjádři tutéž neznámou, výrazy polož sobě rovny.</li>
+      <li><strong>Sčítací</strong> — rovnice vynásob tak, aby koeficienty u jedné neznámé byly opačné, a sečti je.</li>
+    </ul>
+    <p>Výsledek: jedno řešení $K=\{[x;y]\}$ · žádné řešení $K=\emptyset$ (vznikne např. $0=4$) · nekonečně mnoho řešení (vznikne $0=0$).</p>
+
+    <div class="example">
+      <p><span class="label">Ukázka — sčítací metoda:</span></p>
+      <div class="eq center">$\begin{cases} 3x+2y=8 \\ 5x-2y=8 \end{cases}$</div>
+      <p>Sečtu rovnice ($2y$ a $-2y$ se vyruší): &nbsp;$8x=16 \Rightarrow x=2$.</p>
+      <p>Dosadím: $3\cdot 2+2y=8 \Rightarrow y=1$. &nbsp;&nbsp; $K=\{[2;\,1]\}$</p>
+    </div>
+
+    <h3>Tři rovnice o třech neznámých — Gaussova eliminace</h3>
+    <p>Cíl: přičítáním vhodných násobků rovnic dostat soustavu do <strong>schodovitého (trojúhelníkového)</strong> tvaru, kde poslední rovnice má jen jednu neznámou. Pak dopočítej zpětně.</p>
+    <ul>
+      <li>Pomocí 1. rovnice vyeliminuj $x$ z 2. a 3. rovnice.</li>
+      <li>Pomocí nové 2. rovnice vyeliminuj $y$ ze 3. rovnice.</li>
+      <li>Z poslední rovnice spočítej $z$, zpětně dosaď $y$, pak $x$.</li>
+    </ul>
+    <p><strong>Zápis maticí:</strong> soustavu lze psát jako rozšířenou matici koeficientů — pracuješ jen s čísly, každý řádek matice odpovídá jedné rovnici.</p>
+
+    <div class="example">
+      <p><span class="label">Ukázka — 3×3 (Gaussova eliminace, maticový zápis):</span></p>
+      <div class="eq center">$\begin{cases} x+y+z=6 \\ x-y+2z=5 \\ 2x+y-z=1 \end{cases}$</div>
+      <p>Zapíšu jako rozšířenou matici (svislá čára odděluje koeficienty od pravé strany):</p>
+      <div class="eq center">$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 1 & -1 & 2 & 5 \\ 2 & 1 & -1 & 1 \end{array}\right)$</div>
+      <p>$R_2 \to R_2 - R_1,\quad R_3 \to R_3 - 2R_1$ &nbsp;(vyeliminuju $x$ z 2. a 3. řádku):</p>
+      <div class="eq center">$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -2 & 1 & -1 \\ 0 & -1 & -3 & -11 \end{array}\right)$</div>
+      <p>$R_3 \to 2R_3 - R_2$ &nbsp;(vyeliminuju $y$ ze 3. řádku):</p>
+      <div class="eq center">$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -2 & 1 & -1 \\ 0 & 0 & -7 & -21 \end{array}\right)$</div>
+      <p>Schodovitý tvar. Zpětně: &nbsp;$-7z=-21 \Rightarrow z=3$; &nbsp; $-2y+3=-1 \Rightarrow y=2$; &nbsp; $x+2+3=6 \Rightarrow x=1$.</p>
+      <div class="eq center">$K=\{[1;\,2;\,3]\}$</div>
+    </div>
+
+    <h3>Jiný počet rovnic a neznámých</h3>
+    <ul>
+      <li><strong>Tři rovnice o dvou neznámých (přeurčená).</strong> Vyřeš soustavu ze dvou rovnic a výsledek dosaď do třetí. Sedí-li → řešení platí; nesedí-li → soustava nemá řešení.</li>
+      <li><strong>Dvě rovnice o třech neznámých (nedourčená).</strong> Rovnic je méně než neznámých → jednu neznámou zvol jako parametr ($z=t$) a ostatní vyjádři pomocí $t$. Nekonečně mnoho řešení — zapiš obecně.</li>
+    </ul>
+
+    <div class="example">
+      <p><span class="label">Ukázka — tři rovnice o dvou neznámých:</span></p>
+      <div class="eq center">$\begin{cases} x+y=5 \\ 2x-y=1 \\ 3x+y=9 \end{cases}$</div>
+      <p>Vyřeším soustavu ze (1) a (2) — sečtu rovnice: &nbsp;$3x=6 \Rightarrow x=2$; &nbsp;pak $y=5-2=3$.</p>
+      <p>Dosadím do (3) jako kontrolu: &nbsp;$3\cdot 2+3 = 9$ ✓ — sedí, řešení platí.</p>
+      <div class="eq center">$K=\{[2;\,3]\}$</div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:.3rem;">Kdyby dosazení do třetí rovnice nesedělo, soustava by neměla řešení, $K=\emptyset$.</p>
+    </div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — dvě rovnice o třech neznámých:</span></p>
+      <div class="eq center">$\begin{cases} x-y+z=2 \\ x+y-z=4 \end{cases}$</div>
+      <p>Sečtu rovnice: &nbsp;$2x=6 \Rightarrow x=3$. &nbsp; Odečtu (1) od (2): &nbsp;$2y-2z=2 \Rightarrow y=z+1$.</p>
+      <p>$z$ zvolím jako parametr: &nbsp;$z=t,\ t\in\mathbb{R}$. &nbsp; Pak $y=t+1$, &nbsp;$x=3$.</p>
+      <div class="eq center">$K=\{[3;\,t+1;\,t]\ \mid\ t\in\mathbb{R}\}$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s9">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s9" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jaké jsou tři metody řešení soustavy dvou rovnic o dvou neznámých?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Dosazovací, srovnávací a sčítací.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s9" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Co je cílem Gaussovy eliminace?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Dostat soustavu do schodovitého (trojúhelníkového) tvaru — poslední rovnice pak má jen jednu neznámou.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s9" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Při řešení soustavy vyjde $0=0$. Co to znamená?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Soustava má nekonečně mnoho řešení.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s9" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Při řešení soustavy vyjde $0=5$. Co to znamená?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Soustava nemá řešení, $K=\emptyset$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s9" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš tři rovnice o dvou neznámých?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Vyřešíš soustavu ze dvou rovnic, výsledek dosadíš do třetí. Sedí → platí; nesedí → řešení není.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s9" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš dvě rovnice o třech neznámých?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Jednu neznámou zvolíš jako parametr, ostatní vyjádříš pomocí něj — nekonečně mnoho řešení.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s9" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co uděláš s každou rovnicí, než zvolíš metodu?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Zjednodušíš ji — roznásobíš závorky, zbavíš se zlomků, sečteš stejné členy.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s9" data-card-idx="7" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jak zapíšeš výsledek soustavy tří rovnic o třech neznámých?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$K=\{[x;y;z]\}$.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ====================== 10) SOUSTAVY NELINEÁRNÍ ====================== -->
+<details class="topic" id="s10">
+  <summary><span class="num">10)</span> Soustavy nelineární — s kvadratikou a absolutní hodnotou</summary>
+  <div class="content">
+
+    <h3>Lineární + kvadratická rovnice</h3>
+    <p>Jedna rovnice bývá přímka, druhá kuželosečka (kružnice, elipsa, parabola).</p>
+    <ul>
+      <li>Z <strong>lineární</strong> rovnice vyjádři jednu neznámou.</li>
+      <li>Dosaď do kvadratické → vznikne kvadratická rovnice o jedné neznámé.</li>
+      <li>Vyřeš ji (přes $D$); pro každý kořen dopočítej druhou neznámou z lineární rovnice.</li>
+    </ul>
+    <div class="warn">Vyjadřuj vždy z <strong>lineární</strong> rovnice — dosazením vznikne jedna pěkná kvadratická rovnice. Řešením je 0, 1 nebo 2 dvojice $[x;y]$ — geometricky kolikrát přímka protne křivku.</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — přímka a kružnice:</span></p>
+      <div class="eq center">$\begin{cases} x+y=6 \\ x^2+y^2=20 \end{cases}$</div>
+      <p>Z přímky $y=6-x$. Dosadím: $x^2+(6-x)^2=20$.</p>
+      <div class="eq center">$2x^2-12x+16=0 \;\Rightarrow\; x^2-6x+8=0 \;\Rightarrow\; (x-2)(x-4)=0$</div>
+      <p>$x=2 \Rightarrow y=4$; &nbsp; $x=4 \Rightarrow y=2$. &nbsp;&nbsp; $K=\{[2;\,4],\,[4;\,2]\}$</p>
+    </div>
+
+    <h3>Soustavy s absolutní hodnotou</h3>
+    <p>$|A|$ znamená <strong>dva případy</strong> podle znaménka výrazu uvnitř: pro $A\ge 0$ je $|A|=A$; pro $A<0$ je $|A|=-A$.</p>
+    <ul>
+      <li>Rozděl řešení na případy podle znaménka výrazu uvnitř $|\cdot|$.</li>
+      <li>V každém případě nahraď absolutní hodnotu a vyřeš vzniklou soustavu.</li>
+      <li>U každého výsledku ověř, zda splňuje <strong>podmínku</strong> daného případu.</li>
+    </ul>
+    <div class="warn">Každý případ má svou podmínku platnosti. Výsledek, který ji nesplňuje, do daného případu <strong>nepatří</strong> — i kdyby čísla „vyšla" — a musíš ho vyřadit.</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka — absolutní hodnota:</span></p>
+      <div class="eq center">$\begin{cases} y=|x|-2 \\ x+2y=2 \end{cases}$</div>
+      <p><strong>Případ $x\ge 0$:</strong> &nbsp;$|x|=x$, tedy $y=x-2$. Dosadím: $x+2(x-2)=2 \Rightarrow x=2$ &nbsp;($\ge 0$ ✓), &nbsp;$y=0$.</p>
+      <p><strong>Případ $x<0$:</strong> &nbsp;$|x|=-x$, tedy $y=-x-2$. Dosadím: $x+2(-x-2)=2 \Rightarrow x=-6$ &nbsp;($<0$ ✓), &nbsp;$y=4$.</p>
+      <div class="eq center">$K=\{[2;\,0],\,[-6;\,4]\}$</div>
+    </div>
+
+    <div class="flash-section" id="fc-s10">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="P" data-section="s10" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Soustava přímka + kuželosečka — z které rovnice vyjadřuješ neznámou?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Z lineární — dosazením vznikne jedna pěkná kvadratická rovnice o jedné neznámé.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s10" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Kolik řešení může mít soustava přímka + kružnice?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">0, 1 nebo 2 dvojice — geometricky kolikrát přímka protne kružnici.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s10" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš soustavu s absolutní hodnotou?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Rozdělíš na případy podle znaménka výrazu uvnitř $|\cdot|$, každý vyřešíš a ověříš podmínku případu.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s10" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co s výsledkem, který nesplňuje podmínku svého případu?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Vyřadíš ho — do daného případu nepatří, i když čísla „vyšla“.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s10" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">V případu $x\ge 0$ vyšlo $x=-4$. Platí toto řešení?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">Ne — nesplňuje podmínku $x\ge 0$, do tohoto případu nepatří.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s10" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Z které rovnice u soustavy přímka + kvadratika nevyjadřovat?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Z kvadratické — vznikl by chaos. Vždy vyjadřuj z lineární rovnice.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- =================== 11) LINEÁRNÍ ROVNICE S PARAMETREM =================== -->
+<details class="topic" id="s11">
+  <summary><span class="num">11)</span> Lineární rovnice s parametrem</summary>
+  <div class="content">
+
+    <h3>O co jde</h3>
+    <p>Neznámá $x$ je to, co hledáme. <strong>Parametr</strong> je písmeno zastupující konkrétní, ale obecně libovolné číslo — pro různá nastavení parametru dostaneme různá řešení.</p>
+
+    <h3>Postup</h3>
+    <ul>
+      <li>Uprav rovnici (roznásob závorky, zbav se zlomků).</li>
+      <li>Členy s $x$ na jednu stranu, ostatní na druhou.</li>
+      <li>Vytkni $x$ → dostaneš tvar <strong>(koeficient)·$x$ = (číslo)</strong>; koeficient i číslo mohou obsahovat parametr.</li>
+      <li><strong>Diskuse</strong> podle koeficientu u $x$:
+        <ul>
+          <li>koeficient $\ne 0$ → vyděl jím obě strany → jedno řešení;</li>
+          <li>koeficient $=0$ → dělit nelze; dosaď hodnotu parametru zpět: $0=0$ → nekonečně mnoho řešení ($x\in\mathbb{R}$), &nbsp;$0=$ nenulové číslo → $K=\emptyset$.</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="warn">Než vydělíš koeficientem u $x$, <strong>najdi hodnotu parametru, pro kterou je koeficient nulový</strong>, a tu řeš zvlášť. Dělení nulou je tady nejčastější chyba. Výsledek zapiš jako závěrečný přehled (tabulku).</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka:</span> řeš rovnici $a\cdot x-3=x+a$ &nbsp;(neznámá $x$, parametr $a$).</p>
+      <div class="eq center">$ax-x=a+3 \;\Rightarrow\; (a-1)\cdot x=a+3$</div>
+      <p>Koeficient u $x$ je $(a-1)$ — nulový pro $a=1$.</p>
+      <p>$a\ne 1$: &nbsp;$x=\dfrac{a+3}{a-1}$. &nbsp;&nbsp; $a=1$: &nbsp;$(1-1)x=4 \Rightarrow 0=4$ → nepravda → $K=\emptyset$.</p>
+      <table>
+        <tr><th>Hodnota parametru $a$</th><th>Řešení pro $x$</th></tr>
+        <tr><td>$a\ne 1$</td><td>$x=\dfrac{a+3}{a-1}$</td></tr>
+        <tr><td>$a=1$</td><td>rovnice nemá řešení</td></tr>
+      </table>
+    </div>
+
+    <div class="flash-section" id="fc-s11">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s11" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Co je parametr v rovnici?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Písmeno zastupující konkrétní, ale obecně libovolné číslo. Pro různá nastavení dostaneš různá řešení.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s11" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jaký je rozdíl mezi neznámou a parametrem?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">Neznámou ($x$) hledáme; parametr je číslo, které se může měnit.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s11" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak řešíš lineární rovnici s parametrem?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Upravíš ji, vytkneš $x$, dostaneš tvar (koeficient)·$x$ = (číslo) a diskutuješ podle koeficientu.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s11" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Největší chyba u lineární rovnice s parametrem?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Vydělit koeficientem u $x$, aniž ověříš, že není nulový — dělení nulou.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s11" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Vyšlo $(a-3)x=0$ a dosadíš $a=3$. Kolik je řešení?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$0=0$ → nekonečně mnoho řešení, $x\in\mathbb{R}$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s11" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">Vyšlo $(a-3)x=5$ a dosadíš $a=3$. Kolik je řešení?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$0=5$ → žádné řešení, $K=\emptyset$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s11" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Jak zapíšeš výsledek rovnice s parametrem?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">Závěrečným přehledem — tabulkou „hodnota parametru → řešení pro $x$“.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ================= 12) KVADRATICKÁ ROVNICE S PARAMETREM ================= -->
+<details class="topic" id="s12">
+  <summary><span class="num">12)</span> Kvadratická rovnice s parametrem</summary>
+  <div class="content">
+
+    <div class="demo">
+      <span class="demo-title">Připomenutí — diskriminant</span>
+      <p>Pro $ax^2+bx+c=0$ &nbsp;($a\ne 0$): &nbsp; $D=b^2-4ac$.</p>
+      <p>$D>0$ → dvě různá reálná řešení · &nbsp;$D=0$ → jedno (dvojnásobné) $x=-\dfrac{b}{2a}$ · &nbsp;$D<0$ → žádné reálné řešení.</p>
+    </div>
+
+    <h3>Postup</h3>
+    <ul>
+      <li><strong>Je rovnice vůbec kvadratická?</strong> Koeficient u $x^2$ může být pro nějakou hodnotu parametru nulový → rovnice pak degeneruje na <strong>lineární</strong>. Tento případ vyřeš zvlášť.</li>
+      <li>Pro ostatní hodnoty parametru napiš diskriminant $D$ (bude obsahovat parametr).</li>
+      <li>Podle zadané podmínky: „dvě různá řešení" → $D>0$; &nbsp;„žádné řešení" → $D<0$; &nbsp;„právě jedno řešení" → $D=0$.</li>
+      <li>Vyřeš vzniklou nerovnici/rovnici pro parametr a sjednoť se závěrem o degeneraci.</li>
+    </ul>
+    <div class="warn">„Právě jeden kořen" není totéž co „$D=0$". Pokud koeficient u $x^2$ může být nulový, i degenerovaná <strong>lineární</strong> rovnice má právě jeden kořen — na ten se nesmí zapomenout.</div>
+
+    <div class="example">
+      <p><span class="label">Ukázka:</span> pro která $p$ má rovnice $(p-1)x^2+2x+3=0$ dvě různá reálná řešení?</p>
+      <p><strong>Krok 1.</strong> Koeficient u $x^2$ je $(p-1)$. Pro $p=1$ rovnice degeneruje: $2x+3=0 \Rightarrow x=-\tfrac{3}{2}$ — jen jedno řešení, ne dvě. $p=1$ vyřazujeme.</p>
+      <p><strong>Krok 2.</strong> Pro $p\ne 1$: &nbsp;$D=2^2-4(p-1)\cdot 3=16-12p$.</p>
+      <p><strong>Krok 3.</strong> Dvě různá řešení $\Leftrightarrow D>0$: &nbsp;$16-12p>0 \Rightarrow p<\tfrac{4}{3}$.</p>
+      <div class="eq center">Závěr: &nbsp;$p<\dfrac{4}{3}$ &nbsp;a zároveň &nbsp;$p\ne 1$.</div>
+    </div>
+
+    <div class="flash-section" id="fc-s12">
+      <h3>Flashcards — procvič se</h3>
+      <p class="flash-note">Klikni na kartu pro odpověď. Každá karta má typ: <span style="color:var(--fc-K);font-weight:600">Konkrétní</span>, <span style="color:var(--fc-D);font-weight:600">Definiční</span>, <span style="color:var(--fc-P);font-weight:600">Postup</span>, <span style="color:var(--fc-W);font-weight:600">Pozor</span>.</p>
+      <div class="flash-deck">
+        <div class="flash-card" data-type="D" data-section="s12" data-card-idx="0" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Jak zní vzorec pro diskriminant?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$D=b^2-4ac$ pro rovnici $ax^2+bx+c=0$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="D" data-section="s12" data-card-idx="1" tabindex="0" role="button" aria-label="Flashcard Definiční">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-q">Co znamená $D>0$, $D=0$ a $D<0$?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Definiční</div>
+              <div class="fc-a">$D>0$ dvě různá řešení, $D=0$ jedno (dvojnásobné), $D<0$ žádné reálné.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s12" data-card-idx="2" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Co ověříš jako první u kvadratické rovnice s parametrem?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">Jestli koeficient u $x^2$ nemůže být nulový — pak rovnice degeneruje na lineární.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="W" data-section="s12" data-card-idx="3" tabindex="0" role="button" aria-label="Flashcard Pozor">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-q">Proč „právě jeden kořen“ není totéž co „$D=0$“?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Pozor</div>
+              <div class="fc-a">I degenerovaná lineární rovnice (koeficient u $x^2$ je nulový) má právě jeden kořen.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s12" data-card-idx="4" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Rovnice má mít dvě různá reálná řešení. Jakou podmínku napíšeš?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">$D>0$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="P" data-section="s12" data-card-idx="5" tabindex="0" role="button" aria-label="Flashcard Postup">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Postup</div>
+              <div class="fc-q">Rovnice nemá mít žádné reálné řešení. Jakou podmínku napíšeš?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Postup</div>
+              <div class="fc-a">$D<0$.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-card" data-type="K" data-section="s12" data-card-idx="6" tabindex="0" role="button" aria-label="Flashcard Konkrétní">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-q">$x^2-6x+p=0$. Pro jaké $p$ má rovnice dvojnásobný kořen?</div>
+              <div class="fc-hint">klikni pro odpověď</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-type">Konkrétní</div>
+              <div class="fc-a">$D=0$: &nbsp;$36-4p=0 \Rightarrow p=9$.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+</main>
+
+<footer>
+  Cheatsheet k závěrečné písemné práci · kvinta · matematika · Ondřej Hospodka<br>
+  Ukázkové příklady jsou ilustrativní a originální — neodpovídají úlohám v písemce.
+</footer>
+
+<!-- Flashcard modal -->
+<div class="fc-modal" id="fcModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="fc-modal-card">
+    <div class="fc-section-ref" id="fcModalSection"></div>
+    <div class="fc-type" id="fcModalType"></div>
+    <div class="fc-q" id="fcModalQ"></div>
+    <div class="fc-a" id="fcModalA"></div>
+    <div class="fc-modal-actions">
+      <button id="fcModalReveal" class="primary">Zobrazit odpověď</button>
+      <button id="fcModalNext">🎲 Další</button>
+      <button id="fcModalClose">Zavřít</button>
+    </div>
+  </div>
+</div>
+
+<script id="fcData" type="application/json">[{"section": "s1", "sectionTitle": "Výroky a logické operátory", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Co je výrok?", "a": "Tvrzení, kterému lze přiřadit jednoznačně pravdivostní hodnotu ($1$ nebo $0$). Otázky a rozkazy výroky nejsou."}, {"section": "s1", "sectionTitle": "Výroky a logické operátory", "idx": 1, "type": "D", "typeLabel": "Definiční", "q": "Kdy je implikace $a\\Rightarrow b$ nepravdivá?", "a": "Jen pro $a=1$, $b=0$. Ve všech ostatních případech je pravdivá."}, {"section": "s1", "sectionTitle": "Výroky a logické operátory", "idx": 2, "type": "D", "typeLabel": "Definiční", "q": "Kdy je ekvivalence $a\\Leftrightarrow b$ pravdivá?", "a": "Když mají oba výroky stejnou pravdivostní hodnotu ($1\\Leftrightarrow 1$ nebo $0\\Leftrightarrow 0$)."}, {"section": "s1", "sectionTitle": "Výroky a logické operátory", "idx": 3, "type": "K", "typeLabel": "Konkrétní", "q": "Kolik je $1 \\land 0$?", "a": "$0$ — konjunkce je pravdivá jen, když oba."}, {"section": "s1", "sectionTitle": "Výroky a logické operátory", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "Kolik je $1 \\lor 0$?", "a": "$1$ — disjunkce je pravdivá, když aspoň jeden."}, {"section": "s1", "sectionTitle": "Výroky a logické operátory", "idx": 5, "type": "K", "typeLabel": "Konkrétní", "q": "Kolik řádků má pravdivostní tabulka pro $3$ proměnné?", "a": "$2^3 = 8$ řádků."}, {"section": "s1", "sectionTitle": "Výroky a logické operátory", "idx": 6, "type": "W", "typeLabel": "Pozor", "q": "Co je tautologie?", "a": "Výrok, který je pravdivý ve všech řádcích pravdivostní tabulky (vždy platí)."}, {"section": "s2", "sectionTitle": "Množiny a číselné obory", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Co označují $\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{R}$?", "a": "$\\mathbb{N}$ = přirozená, $\\mathbb{Z}$ = celá, $\\mathbb{Q}$ = racionální, $\\mathbb{R}$ = reálná. Platí $\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R}$."}, {"section": "s2", "sectionTitle": "Množiny a číselné obory", "idx": 1, "type": "D", "typeLabel": "Definiční", "q": "Jak se zapíše uzavřený interval od $a$ do $b$? A otevřený?", "a": "Uzavřený $\\langle a;b\\rangle$, otevřený $(a;b)$. Polo: $\\langle a;b)$, $(a;b\\rangle$."}, {"section": "s2", "sectionTitle": "Množiny a číselné obory", "idx": 2, "type": "P", "typeLabel": "Postup", "q": "Jak najdeš $A\\cap B$?", "a": "Najdi překryv obou množin na číselné ose; výsledek je společná část."}, {"section": "s2", "sectionTitle": "Množiny a číselné obory", "idx": 3, "type": "P", "typeLabel": "Postup", "q": "Jak najdeš $A\\cup B$?", "a": "Spoj obě množiny; výsledek pokrývá vše, co je aspoň v jedné."}, {"section": "s2", "sectionTitle": "Množiny a číselné obory", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "$\\langle -1;4\\rangle \\cap (2;5) = ?$", "a": "$(2;\\,4\\rangle$ — vyšší dolní mez je $2$ bez, nižší horní $4$ včetně."}, {"section": "s2", "sectionTitle": "Množiny a číselné obory", "idx": 5, "type": "K", "typeLabel": "Konkrétní", "q": "$\\langle -1;4\\rangle \\cup (-\\infty;0) = ?$", "a": "$(-\\infty;\\,4\\rangle$ — intervaly se překrývají, sjednocení je souvislé."}, {"section": "s2", "sectionTitle": "Množiny a číselné obory", "idx": 6, "type": "W", "typeLabel": "Pozor", "q": "Pozor — jaká závorka u $\\infty$?", "a": "Vždy <strong>otevřená</strong>: $\\langle a;\\infty)$, $(-\\infty;a\\rangle$. Nekonečno není hodnota."}, {"section": "s3", "sectionTitle": "Mocniny a odmocniny", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Jaký je vztah mezi odmocninou a mocninou?", "a": "$\\sqrt[n]{a} = a^{1/n}$; &nbsp;$\\sqrt[n]{a^m} = a^{m/n}$."}, {"section": "s3", "sectionTitle": "Mocniny a odmocniny", "idx": 1, "type": "D", "typeLabel": "Definiční", "q": "Čemu se rovná $a^0$ a $a^{-n}$?", "a": "$a^0 = 1$ (pro $a\\ne 0$); &nbsp;$a^{-n} = \\dfrac{1}{a^n}$."}, {"section": "s3", "sectionTitle": "Mocniny a odmocniny", "idx": 2, "type": "P", "typeLabel": "Postup", "q": "Jak zjednodušíš výraz s vnořenými odmocninami?", "a": "Převedeš vše na racionální mocniny, sečteš/odečteš/násobíš exponenty podle pravidel, výsledek zapíšeš jako jednu mocninu."}, {"section": "s3", "sectionTitle": "Mocniny a odmocniny", "idx": 3, "type": "K", "typeLabel": "Konkrétní", "q": "Čemu se rovná $\\sqrt{a^2}$ pro $a\\in\\mathbb{R}$?", "a": "$|a|$ (absolutní hodnota — odmocnina je vždy nezáporná)."}, {"section": "s3", "sectionTitle": "Mocniny a odmocniny", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "$2^{-3} = ?$", "a": "$\\dfrac{1}{8}$."}, {"section": "s3", "sectionTitle": "Mocniny a odmocniny", "idx": 5, "type": "K", "typeLabel": "Konkrétní", "q": "$a^{1/2} \\cdot a^{1/3} = ?$ (pro $a>0$)", "a": "$a^{1/2+1/3} = a^{5/6}$."}, {"section": "s3", "sectionTitle": "Mocniny a odmocniny", "idx": 6, "type": "W", "typeLabel": "Pozor", "q": "Kdy pravidla pro mocniny platí spolehlivě?", "a": "Pro $a>0$. U záporných základů a sudých odmocnin pozor — sudá odmocnina ze záporného čísla v $\\mathbb{R}$ neexistuje."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Jaké jsou tři základní rozkladové vzorce?", "a": "$(a+b)^2 = a^2+2ab+b^2$; &nbsp;$(a-b)^2 = a^2-2ab+b^2$; &nbsp;$a^2-b^2 = (a-b)(a+b)$."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 1, "type": "P", "typeLabel": "Postup", "q": "Jak rozložíš kvadratický trojčlen $x^2+px+q$?", "a": "Hledáš čísla $x_1, x_2$ se součtem $-p$ a součinem $q$ (Viète). Pak $x^2+px+q = (x-x_1)(x-x_2)$."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 2, "type": "P", "typeLabel": "Postup", "q": "Jak sečteš dva zlomky s proměnnou ve jmenovateli?", "a": "Najdi společný jmenovatel (rozklad nebo vytýkání), převeď oba zlomky, sečti čitatele, krať. Nezapomeň na podmínky."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 3, "type": "W", "typeLabel": "Pozor", "q": "Můžeš krátit v $\\dfrac{x+a}{a}$ hodnotu $a$?", "a": "<strong>Ne!</strong> V čitateli je $x$ jako součet, ne součin. Krátit lze jen společné činitele celého výrazu."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "Rozlož $4x^2 - 9$.", "a": "$(2x-3)(2x+3)$ — rozdíl čtverců, $4x^2=(2x)^2$."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 5, "type": "K", "typeLabel": "Konkrétní", "q": "Rozlož $x^2 + 6x + 9$.", "a": "$(x+3)^2$ — úplný čtverec, $2\\cdot 3 \\cdot x = 6x$."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 6, "type": "K", "typeLabel": "Konkrétní", "q": "Rozlož $x^2 - 8x + 15$.", "a": "Hledám součet $8$, součin $15$ — čísla $3$ a $5$. $(x-3)(x-5)$."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 7, "type": "K", "typeLabel": "Konkrétní", "q": "Rozlož $x^4 - 16$.", "a": "$(x^2-4)(x^2+4) = (x-2)(x+2)(x^2+4)$."}, {"section": "s4", "sectionTitle": "Algebraické výrazy a rozklady", "idx": 8, "type": "K", "typeLabel": "Konkrétní", "q": "Jaký je definiční obor výrazu $\\dfrac{\\sqrt{x-1}}{x^2-1}$?", "a": "$x-1\\ge 0$ ($x\\ge 1$) a zároveň $x^2-1\\ne 0$ ($x\\ne\\pm 1$). Průnik: $x>1$, tj. $D=(1;\\,\\infty)$."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 0, "type": "W", "typeLabel": "Pozor", "q": "Co se stane s nerovností při násobení záporným číslem?", "a": "Otáčí se znaménko nerovnosti ($<$ se mění na $>$ a naopak)."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 1, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš rovnici se zlomky?", "a": "Vynásobíš obě strany společným jmenovatelem <em>všech</em> členů a řešíš jako lineární rovnici."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 2, "type": "W", "typeLabel": "Pozor", "q": "Co napíšeš na začátek u rovnice s neznámou ve jmenovateli?", "a": "<strong>Podmínky</strong> (jmenovatel $\\ne 0$). Výsledek pak zkontroluješ — pokud porušuje podmínku, vyřadíš ho."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 3, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš racionální nerovnici $\\dfrac{A}{B}\\ge 0$?", "a": "Najdi nulové body $A$ a $B$, sestav tabulku znamének na intervalech, sjednoť kde je nerovnost splněná. Bod, kde $B=0$, nikdy nezahrnuj."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "Kdy je zlomek $\\dfrac{A}{B}$ kladný?", "a": "Když mají $A$ i $B$ stejné znaménko (oba kladné nebo oba záporné)."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 5, "type": "K", "typeLabel": "Konkrétní", "q": "Vyřeš $x - 5 < 3x + 1$.", "a": "$-6 < 2x \\Rightarrow x > -3$. &nbsp;$K = (-3;\\infty)$."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 6, "type": "W", "typeLabel": "Pozor", "q": "Můžeš násobit nerovnost výrazem s neznámou?", "a": "Pozor — neznáš jeho znaménko! Buď rozděl podle případů, nebo převeď vše na nulovou stranu a analyzuj přes tabulku znamének."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 7, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš rovnici tvaru $\\dfrac{A}{B}=0$?", "a": "Napiš podmínku $B\\ne 0$, pak řeš $A=0$ a vyřaď ty kořeny, které porušují podmínku."}, {"section": "s5", "sectionTitle": "Lineární a racionální rovnice/nerovnice", "idx": 8, "type": "K", "typeLabel": "Konkrétní", "q": "Vyřeš $\\dfrac{x^2-1}{x-1}=0$.", "a": "Podm. $x\\ne 1$. Čitatel $=0$: $(x-1)(x+1)=0 \\Rightarrow x=\\pm 1$. $x=1$ porušuje podmínku → vyřadit. $K=\\{-1\\}$."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Jak zní vzorec pro diskriminant a co znamená?", "a": "$D=b^2-4ac$ pro $ax^2+bx+c=0$. &nbsp;$D>0$ dvě řešení, $D=0$ jedno (dvojnásobné), $D<0$ žádné reálné."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 1, "type": "D", "typeLabel": "Definiční", "q": "Co říkají Viètovy vzorce?", "a": "Pro $ax^2+bx+c=0$: $x_1+x_2=-\\dfrac{b}{a}$ a $x_1\\cdot x_2=\\dfrac{c}{a}$. Pro $a=1$: součet $=-p$, součin $=q$."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 2, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš rovnici $ax^2+bx=0$ (bez absolutního členu)?", "a": "Vytkneš $x$: $x(ax+b)=0$ → $x=0$ nebo $x=-\\dfrac{b}{a}$."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 3, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš kvadratickou nerovnici?", "a": "Převedeš na nulovou stranu, rozložíš na součin, sestavíš tabulku znamének činitelů a vybereš intervaly, kde součin splňuje danou nerovnost."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "Vyřeš $x^2 = 4$.", "a": "$x = \\pm 2$. &nbsp;$K=\\{-2;\\,2\\}$."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 5, "type": "K", "typeLabel": "Konkrétní", "q": "$x^2 + x + 1 = 0$. Má reálná řešení?", "a": "$D = 1 - 4 = -3 < 0$ → nemá reálná řešení, $K=\\emptyset$."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 6, "type": "W", "typeLabel": "Pozor", "q": "Proč u kvadratické nerovnice spíš tabulka znamének než parabola?", "a": "Tabulka znamének je spolehlivější — funguje stejně pro lineární, kvadratické i racionální nerovnice. Parabola se snadno splete u znaménka koeficientu $a$."}, {"section": "s6", "sectionTitle": "Kvadratické rovnice a nerovnice", "idx": 7, "type": "K", "typeLabel": "Konkrétní", "q": "Vyřeš $x^2 - 2x = 0$.", "a": "Vytkni $x$: &nbsp;$x(x-2)=0$ → $x=0$ nebo $x=2$. &nbsp;$K=\\{0;\\,2\\}$."}, {"section": "s7", "sectionTitle": "Rovnice s absolutní hodnotou", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Co znamená $|A|$?", "a": "Vzdálenost od nuly: $|A|=A$ pro $A\\ge 0$, $|A|=-A$ pro $A<0$. Výsledek je vždy nezáporný."}, {"section": "s7", "sectionTitle": "Rovnice s absolutní hodnotou", "idx": 1, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš $|A|=B$ pro $B>0$ číslo?", "a": "Dvě možnosti: $A=B$ nebo $A=-B$."}, {"section": "s7", "sectionTitle": "Rovnice s absolutní hodnotou", "idx": 2, "type": "K", "typeLabel": "Konkrétní", "q": "Má rovnice $|x|=-2$ řešení?", "a": "Ne — absolutní hodnota nemůže být záporná. $K=\\emptyset$."}, {"section": "s7", "sectionTitle": "Rovnice s absolutní hodnotou", "idx": 3, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš rovnici s $|A(x)|$ obsahující neznámou?", "a": "Najdi nulový bod uvnitř $|\\cdot|$, rozděl na případy podle znaménka, v každém vyřeš a ověř podmínku případu."}, {"section": "s7", "sectionTitle": "Rovnice s absolutní hodnotou", "idx": 4, "type": "W", "typeLabel": "Pozor", "q": "Co s výsledkem, který nesplňuje podmínku svého případu?", "a": "Vyřadíš ho — do daného případu nepatří, i když čísla „vyšla“."}, {"section": "s7", "sectionTitle": "Rovnice s absolutní hodnotou", "idx": 5, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš rovnici s více absolutními hodnotami?", "a": "Najdi nulové body všech $|\\cdot|$, rozděl $\\mathbb{R}$ na intervaly, na každém zjednoduš všechny $|\\cdot|$ a vyřeš. U každého řešení ověř podmínky."}, {"section": "s7", "sectionTitle": "Rovnice s absolutní hodnotou", "idx": 6, "type": "K", "typeLabel": "Konkrétní", "q": "$|x|=3$ → ?", "a": "$x=3$ nebo $x=-3$."}, {"section": "s8", "sectionTitle": "Iracionální rovnice", "idx": 0, "type": "W", "typeLabel": "Pozor", "q": "Proč je u iracionálních rovnic zkouška povinná?", "a": "Umocnění obou stran není ekvivalentní úprava — může přidat falešné kořeny."}, {"section": "s8", "sectionTitle": "Iracionální rovnice", "idx": 1, "type": "P", "typeLabel": "Postup", "q": "Jaký je postup u iracionální rovnice?", "a": "Osamostatni odmocninu, umocni obě strany, vyřeš vzniklou rovnici, zkontroluj zkouškou v původní rovnici."}, {"section": "s8", "sectionTitle": "Iracionální rovnice", "idx": 2, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš rovnici se dvěma nebo více odmocninami?", "a": "Osamostatni jednu odmocninu, umocni; pak osamostatni další a umocni znovu. Každé umocnění odstraní jednu odmocninu."}, {"section": "s8", "sectionTitle": "Iracionální rovnice", "idx": 3, "type": "W", "typeLabel": "Pozor", "q": "Co napíšeš na začátek řešení iracionální rovnice?", "a": "Podmínky — výraz pod každou odmocninou musí být $\\ge 0$."}, {"section": "s8", "sectionTitle": "Iracionální rovnice", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "Má rovnice $\\sqrt{x-1} = -3$ řešení?", "a": "Ne — odmocnina je vždy $\\ge 0$, nemůže se rovnat $-3$. &nbsp;$K=\\emptyset$."}, {"section": "s8", "sectionTitle": "Iracionální rovnice", "idx": 5, "type": "D", "typeLabel": "Definiční", "q": "Pro jaké $x$ je $\\sqrt{x}$ definované v $\\mathbb{R}$?", "a": "Pro $x \\ge 0$."}, {"section": "s8", "sectionTitle": "Iracionální rovnice", "idx": 6, "type": "K", "typeLabel": "Konkrétní", "q": "Po umocnění vyšly $x_1=2$ a $x_2=7$; zkouška projde jen pro $x_2=7$. Co s $x_1=2$?", "a": "Je to falešný kořen — vyřadíš ho. $K=\\{7\\}$."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Jaké jsou tři metody řešení soustavy dvou rovnic o dvou neznámých?", "a": "Dosazovací, srovnávací a sčítací."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 1, "type": "P", "typeLabel": "Postup", "q": "Co je cílem Gaussovy eliminace?", "a": "Dostat soustavu do schodovitého (trojúhelníkového) tvaru — poslední rovnice pak má jen jednu neznámou."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 2, "type": "K", "typeLabel": "Konkrétní", "q": "Při řešení soustavy vyjde $0=0$. Co to znamená?", "a": "Soustava má nekonečně mnoho řešení."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 3, "type": "K", "typeLabel": "Konkrétní", "q": "Při řešení soustavy vyjde $0=5$. Co to znamená?", "a": "Soustava nemá řešení, $K=\\emptyset$."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 4, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš tři rovnice o dvou neznámých?", "a": "Vyřešíš soustavu ze dvou rovnic, výsledek dosadíš do třetí. Sedí → platí; nesedí → řešení není."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 5, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš dvě rovnice o třech neznámých?", "a": "Jednu neznámou zvolíš jako parametr, ostatní vyjádříš pomocí něj — nekonečně mnoho řešení."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 6, "type": "W", "typeLabel": "Pozor", "q": "Co uděláš s každou rovnicí, než zvolíš metodu?", "a": "Zjednodušíš ji — roznásobíš závorky, zbavíš se zlomků, sečteš stejné členy."}, {"section": "s9", "sectionTitle": "Soustavy lineárních rovnic", "idx": 7, "type": "D", "typeLabel": "Definiční", "q": "Jak zapíšeš výsledek soustavy tří rovnic o třech neznámých?", "a": "$K=\\{[x;y;z]\\}$."}, {"section": "s10", "sectionTitle": "Soustavy nelineární", "idx": 0, "type": "P", "typeLabel": "Postup", "q": "Soustava přímka + kuželosečka — z které rovnice vyjadřuješ neznámou?", "a": "Z lineární — dosazením vznikne jedna pěkná kvadratická rovnice o jedné neznámé."}, {"section": "s10", "sectionTitle": "Soustavy nelineární", "idx": 1, "type": "K", "typeLabel": "Konkrétní", "q": "Kolik řešení může mít soustava přímka + kružnice?", "a": "0, 1 nebo 2 dvojice — geometricky kolikrát přímka protne kružnici."}, {"section": "s10", "sectionTitle": "Soustavy nelineární", "idx": 2, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš soustavu s absolutní hodnotou?", "a": "Rozdělíš na případy podle znaménka výrazu uvnitř $|\\cdot|$, každý vyřešíš a ověříš podmínku případu."}, {"section": "s10", "sectionTitle": "Soustavy nelineární", "idx": 3, "type": "W", "typeLabel": "Pozor", "q": "Co s výsledkem, který nesplňuje podmínku svého případu?", "a": "Vyřadíš ho — do daného případu nepatří, i když čísla „vyšla“."}, {"section": "s10", "sectionTitle": "Soustavy nelineární", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "V případu $x\\ge 0$ vyšlo $x=-4$. Platí toto řešení?", "a": "Ne — nesplňuje podmínku $x\\ge 0$, do tohoto případu nepatří."}, {"section": "s10", "sectionTitle": "Soustavy nelineární", "idx": 5, "type": "W", "typeLabel": "Pozor", "q": "Z které rovnice u soustavy přímka + kvadratika nevyjadřovat?", "a": "Z kvadratické — vznikl by chaos. Vždy vyjadřuj z lineární rovnice."}, {"section": "s11", "sectionTitle": "Lineární rovnice s parametrem", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Co je parametr v rovnici?", "a": "Písmeno zastupující konkrétní, ale obecně libovolné číslo. Pro různá nastavení dostaneš různá řešení."}, {"section": "s11", "sectionTitle": "Lineární rovnice s parametrem", "idx": 1, "type": "D", "typeLabel": "Definiční", "q": "Jaký je rozdíl mezi neznámou a parametrem?", "a": "Neznámou ($x$) hledáme; parametr je číslo, které se může měnit."}, {"section": "s11", "sectionTitle": "Lineární rovnice s parametrem", "idx": 2, "type": "P", "typeLabel": "Postup", "q": "Jak řešíš lineární rovnici s parametrem?", "a": "Upravíš ji, vytkneš $x$, dostaneš tvar (koeficient)·$x$ = (číslo) a diskutuješ podle koeficientu."}, {"section": "s11", "sectionTitle": "Lineární rovnice s parametrem", "idx": 3, "type": "W", "typeLabel": "Pozor", "q": "Největší chyba u lineární rovnice s parametrem?", "a": "Vydělit koeficientem u $x$, aniž ověříš, že není nulový — dělení nulou."}, {"section": "s11", "sectionTitle": "Lineární rovnice s parametrem", "idx": 4, "type": "K", "typeLabel": "Konkrétní", "q": "Vyšlo $(a-3)x=0$ a dosadíš $a=3$. Kolik je řešení?", "a": "$0=0$ → nekonečně mnoho řešení, $x\\in\\mathbb{R}$."}, {"section": "s11", "sectionTitle": "Lineární rovnice s parametrem", "idx": 5, "type": "K", "typeLabel": "Konkrétní", "q": "Vyšlo $(a-3)x=5$ a dosadíš $a=3$. Kolik je řešení?", "a": "$0=5$ → žádné řešení, $K=\\emptyset$."}, {"section": "s11", "sectionTitle": "Lineární rovnice s parametrem", "idx": 6, "type": "P", "typeLabel": "Postup", "q": "Jak zapíšeš výsledek rovnice s parametrem?", "a": "Závěrečným přehledem — tabulkou „hodnota parametru → řešení pro $x$“."}, {"section": "s12", "sectionTitle": "Kvadratická rovnice s parametrem", "idx": 0, "type": "D", "typeLabel": "Definiční", "q": "Jak zní vzorec pro diskriminant?", "a": "$D=b^2-4ac$ pro rovnici $ax^2+bx+c=0$."}, {"section": "s12", "sectionTitle": "Kvadratická rovnice s parametrem", "idx": 1, "type": "D", "typeLabel": "Definiční", "q": "Co znamená $D>0$, $D=0$ a $D<0$?", "a": "$D>0$ dvě různá řešení, $D=0$ jedno (dvojnásobné), $D<0$ žádné reálné."}, {"section": "s12", "sectionTitle": "Kvadratická rovnice s parametrem", "idx": 2, "type": "W", "typeLabel": "Pozor", "q": "Co ověříš jako první u kvadratické rovnice s parametrem?", "a": "Jestli koeficient u $x^2$ nemůže být nulový — pak rovnice degeneruje na lineární."}, {"section": "s12", "sectionTitle": "Kvadratická rovnice s parametrem", "idx": 3, "type": "W", "typeLabel": "Pozor", "q": "Proč „právě jeden kořen“ není totéž co „$D=0$“?", "a": "I degenerovaná lineární rovnice (koeficient u $x^2$ je nulový) má právě jeden kořen."}, {"section": "s12", "sectionTitle": "Kvadratická rovnice s parametrem", "idx": 4, "type": "P", "typeLabel": "Postup", "q": "Rovnice má mít dvě různá reálná řešení. Jakou podmínku napíšeš?", "a": "$D>0$."}, {"section": "s12", "sectionTitle": "Kvadratická rovnice s parametrem", "idx": 5, "type": "P", "typeLabel": "Postup", "q": "Rovnice nemá mít žádné reálné řešení. Jakou podmínku napíšeš?", "a": "$D<0$."}, {"section": "s12", "sectionTitle": "Kvadratická rovnice s parametrem", "idx": 6, "type": "K", "typeLabel": "Konkrétní", "q": "$x^2-6x+p=0$. Pro jaké $p$ má rovnice dvojnásobný kořen?", "a": "$D=0$: &nbsp;$36-4p=0 \\Rightarrow p=9$."}]</script>
+
+<script>
+(function() {
+  var TYPE_COLORS = { K: 'var(--fc-K)', D: 'var(--fc-D)', P: 'var(--fc-P)', W: 'var(--fc-W)' };
+  var SECTION_NUMS = { s1:'1', s2:'2', s3:'3', s4:'4', s5:'5', s6:'6', s7:'7', s8:'8', s9:'9', s10:'10', s11:'11', s12:'12' };
+
+  function renderMath(el) {
+    if (window.renderMathInElement) {
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$',  right: '$',  display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      } catch(e) { /* ignore */ }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // --- Inline flashcard flip ---
+    document.querySelectorAll('.flash-card').forEach(function(card) {
+      function toggle() { card.classList.toggle('flipped'); }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+
+    // --- Random modal ---
+    var dataEl = document.getElementById('fcData');
+    var deck = [];
+    try { deck = JSON.parse(dataEl.textContent || '[]'); } catch(e) { deck = []; }
+
+    var modal = document.getElementById('fcModal');
+    var secEl = document.getElementById('fcModalSection');
+    var typeEl = document.getElementById('fcModalType');
+    var qEl = document.getElementById('fcModalQ');
+    var aEl = document.getElementById('fcModalA');
+    var btnReveal = document.getElementById('fcModalReveal');
+    var btnNext = document.getElementById('fcModalNext');
+    var btnClose = document.getElementById('fcModalClose');
+    var btnOpen = document.getElementById('fcRandomBtn');
+
+    var lastIdx = -1;
+
+    function pickRandom() {
+      if (!deck.length) return;
+      var idx;
+      if (deck.length === 1) idx = 0;
+      else { do { idx = Math.floor(Math.random() * deck.length); } while (idx === lastIdx); }
+      lastIdx = idx;
+      var c = deck[idx];
+      secEl.textContent = 'Sekce ' + (SECTION_NUMS[c.section] || c.section) + ' · ' + c.sectionTitle;
+      typeEl.textContent = c.typeLabel;
+      typeEl.style.color = TYPE_COLORS[c.type] || 'inherit';
+      qEl.innerHTML = c.q;
+      aEl.innerHTML = c.a;
+      aEl.classList.remove('show');
+      btnReveal.textContent = 'Zobrazit odpověď';
+      renderMath(qEl);
+    }
+
+    function openModal() {
+      pickRandom();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    if (btnOpen) btnOpen.addEventListener('click', openModal);
+    btnNext.addEventListener('click', pickRandom);
+    btnClose.addEventListener('click', closeModal);
+    btnReveal.addEventListener('click', function() {
+      if (aEl.classList.contains('show')) {
+        aEl.classList.remove('show');
+        btnReveal.textContent = 'Zobrazit odpověď';
+      } else {
+        aEl.classList.add('show');
+        renderMath(aEl);
+        btnReveal.textContent = 'Skrýt odpověď';
+      }
+    });
+    modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function(e) {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'Enter') { e.preventDefault(); pickRandom(); }
+      else if (e.key === ' ') { e.preventDefault(); btnReveal.click(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
